@@ -6558,6 +6558,9 @@ html[data-theme="light"] .lp-mod-filter-input:focus {
 .lp-sidebar-nav {
     flex: 1 1 auto;
     overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
     padding-right: 4px;
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
@@ -7493,10 +7496,25 @@ html[data-theme="light"] .lp-pager-btn:hover {
     inset: 0;
     background: rgba(0, 0, 0, 0.65);
     z-index: 990;
+    touch-action: none;
+    overscroll-behavior: none;
 }
 
 .lp-backdrop.show {
     display: block;
+}
+
+html.lp-drawer-open,
+body.lp-drawer-open {
+    overflow: hidden !important;
+}
+
+body.lp-drawer-open {
+    position: fixed !important;
+    left: 0;
+    right: 0;
+    width: 100% !important;
+    touch-action: none;
 }
 
 /* Responsive */
@@ -7523,8 +7541,11 @@ html[data-theme="light"] .lp-pager-btn:hover {
         width: 300px;
         max-width: 86vw;
         height: 100vh;
+        height: 100dvh;
         border-radius: 0 14px 14px 0;
         z-index: 999;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
         transform: translateX(-105%);
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }

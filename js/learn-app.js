@@ -388,6 +388,34 @@
     drawerBtn.setAttribute("aria-expanded", String(Boolean(state.sidebarOpen && visible)));
   }
 
+  let lockedScrollY = 0;
+
+  function setSidebarOpen(open, restoreScroll = true) {
+    const next = Boolean(open);
+    if (next && !state.sidebarOpen) {
+      lockedScrollY = window.scrollY || window.pageYOffset || 0;
+      state.sidebarOpen = true;
+      document.documentElement.classList.add("lp-drawer-open");
+      document.body.classList.add("lp-drawer-open");
+      document.body.style.top = `${-lockedScrollY}px`;
+    } else if (!next) {
+      const wasLocked = document.body.classList.contains("lp-drawer-open");
+      state.sidebarOpen = false;
+      document.documentElement.classList.remove("lp-drawer-open");
+      document.body.classList.remove("lp-drawer-open");
+      document.body.style.top = "";
+      if (wasLocked && restoreScroll) {
+        window.scrollTo(0, lockedScrollY);
+      }
+    }
+
+    const sidebar = document.getElementById("lpSidebar");
+    const backdrop = document.getElementById("lpBackdrop");
+    if (sidebar) sidebar.classList.toggle("open", state.sidebarOpen);
+    if (backdrop) backdrop.classList.toggle("show", state.sidebarOpen);
+    if (drawerBtn) drawerBtn.setAttribute("aria-expanded", String(state.sidebarOpen));
+  }
+
   function groupModulesByUnit(modules, filterQuery) {
     const q = (filterQuery || "").trim().toLowerCase();
     const groups = [];
@@ -459,7 +487,7 @@
 
   function renderCatalog() {
     state.view = "catalog";
-    state.sidebarOpen = false;
+    setSidebarOpen(false, false);
     setDrawerVisible(false);
     syncHash();
     document.title = "GlobalX Learn | Engineering Curriculum & Documentation";
@@ -1082,7 +1110,7 @@
     state.courseId = courseId;
     state.moduleId = targetModId;
     state.moduleFilter = "";
-    state.sidebarOpen = false;
+    setSidebarOpen(false, false);
 
     const cached = getLoadedCourse(courseId);
     if (cached) {
@@ -1113,6 +1141,7 @@
 
   brandBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
+      setSidebarOpen(false, false);
       state.catalogQuery = "";
       state.moduleFilter = "";
       if (searchInput) searchInput.value = "";
@@ -1123,6 +1152,7 @@
 
   if (searchInput) {
     searchInput.addEventListener("input", () => {
+      setSidebarOpen(false, false);
       state.catalogQuery = searchInput.value || "";
       renderCatalog();
     });
@@ -1130,18 +1160,30 @@
 
   if (drawerBtn) {
     drawerBtn.addEventListener("click", () => {
-      state.sidebarOpen = !state.sidebarOpen;
-      const sidebar = document.getElementById("lpSidebar");
-      const backdrop = document.getElementById("lpBackdrop");
-      if (sidebar) sidebar.classList.toggle("open", state.sidebarOpen);
-      if (backdrop) backdrop.classList.toggle("show", state.sidebarOpen);
-      drawerBtn.setAttribute("aria-expanded", String(state.sidebarOpen));
+      setSidebarOpen(!state.sidebarOpen, true);
     });
   }
+
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (state.sidebarOpen && (!e.target || !e.target.closest("#lpSidebarNav"))) {
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
+
+  window.addEventListener("resize", () => {
+    if (state.sidebarOpen && window.innerWidth >= 992) {
+      setSidebarOpen(false, true);
+    }
+  });
 
   root.addEventListener("click", (e) => {
     const goCatalogEl = e.target.closest("[data-go-catalog]");
     if (goCatalogEl) {
+      setSidebarOpen(false, false);
       state.moduleFilter = "";
       renderCatalog();
       window.scrollTo({ top: 0, behavior: "auto" });
@@ -1182,12 +1224,7 @@
     }
 
     if (e.target.closest("#lpSidebarClose") || e.target.closest("#lpBackdrop")) {
-      state.sidebarOpen = false;
-      const sidebar = document.getElementById("lpSidebar");
-      const backdrop = document.getElementById("lpBackdrop");
-      if (sidebar) sidebar.classList.remove("open");
-      if (backdrop) backdrop.classList.remove("show");
-      if (drawerBtn) drawerBtn.setAttribute("aria-expanded", "false");
+      setSidebarOpen(false, true);
       return;
     }
 
@@ -1210,7 +1247,7 @@
       const course = getLoadedCourse(state.courseId);
       if (course && nextId) {
         state.moduleId = nextId;
-        state.sidebarOpen = false;
+        setSidebarOpen(false, false);
         const mod = course.modules.find((m) => m.id === nextId);
         if (mod) {
           collapsedUnits[`${course.id}::${mod.unit}`] = false;
