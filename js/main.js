@@ -921,11 +921,6 @@ if (startProjectBtn) {
         localStorage.setItem("consultationStarted", "true");
     });
 }
-// Ensure dark theme is active and remove any light theme setting
-try {
-    localStorage.removeItem("globalx-theme");
-    document.documentElement.removeAttribute("data-theme");
-} catch(e) {}
 
 // ==========================================
 // xAI Live Coding Engine Simulation
@@ -1192,3 +1187,141 @@ if (document.readyState === "loading") {
 } else {
     initLiveCodingEngine();
 }
+
+/**
+ * GlobalX Seamless Theme Controller (Dark Luxury <-> White Luxury)
+ * Uses View Transitions API when available for a unified, imperceptible cross-dissolve,
+ * with a targeted CSS property crossfade fallback and cross-tab storage synchronization.
+ */
+(function () {
+    "use strict";
+
+    const STORAGE_KEY = "globalx-theme";
+    const DARK_THEME_COLOR = "#05070B";
+    const LIGHT_THEME_COLOR = "#FAFAFA";
+    let transitionTimer = null;
+
+    function getStoredTheme() {
+        try {
+            const val = localStorage.getItem(STORAGE_KEY);
+            return val === "light" || val === "dark" ? val : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function saveTheme(theme) {
+        try {
+            localStorage.setItem(STORAGE_KEY, theme);
+        } catch (e) {
+            // Ignore storage errors in restricted browsing contexts
+        }
+    }
+
+    function getCurrentTheme() {
+        return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    }
+
+    function syncToggleButtons(theme) {
+        const isLight = theme === "light";
+        const buttons = document.querySelectorAll(".theme-toggle-btn");
+        buttons.forEach((btn) => {
+            btn.setAttribute("aria-pressed", isLight ? "true" : "false");
+            btn.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+            btn.setAttribute("title", isLight ? "Switch to Dark Luxury" : "Switch to White Luxury");
+        });
+    }
+
+    function applyTheme(theme, persist) {
+        const root = document.documentElement;
+        root.setAttribute("data-theme", theme);
+
+        const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+        if (colorSchemeMeta) {
+            colorSchemeMeta.setAttribute("content", theme);
+        }
+
+        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeColorMeta) {
+            themeColorMeta.setAttribute("content", theme === "light" ? LIGHT_THEME_COLOR : DARK_THEME_COLOR);
+        }
+
+        if (persist) {
+            saveTheme(theme);
+        }
+
+        syncToggleButtons(theme);
+    }
+
+    function preloadLogos() {
+        ["img/logo-trans.png?v=4.0", "img/logo-light.png?v=1.0"].forEach(function (src) {
+            const img = new Image();
+            img.src = src;
+            if (typeof img.decode === "function") {
+                img.decode().catch(function () {});
+            }
+        });
+    }
+
+    function switchThemeSmoothly(nextTheme) {
+        const root = document.documentElement;
+        const prefersReduced =
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (!prefersReduced && typeof document.startViewTransition === "function") {
+            root.classList.add("theme-switching");
+            const transition = document.startViewTransition(function () {
+                applyTheme(nextTheme, true);
+            });
+            transition.finished.finally(function () {
+                root.classList.remove("theme-switching");
+            });
+            return;
+        }
+
+        if (transitionTimer) {
+            clearTimeout(transitionTimer);
+        }
+        root.classList.add("theme-switching");
+        applyTheme(nextTheme, true);
+        requestAnimationFrame(function () {
+            transitionTimer = setTimeout(function () {
+                root.classList.remove("theme-switching");
+                transitionTimer = null;
+            }, 32);
+        });
+    }
+
+    function initThemeToggle() {
+        preloadLogos();
+        const initialTheme = getStoredTheme() || getCurrentTheme();
+        applyTheme(initialTheme, false);
+
+        document.addEventListener("click", function (e) {
+            const btn = e.target.closest(".theme-toggle-btn");
+            if (!btn) return;
+            const nextTheme = getCurrentTheme() === "light" ? "dark" : "light";
+            switchThemeSmoothly(nextTheme);
+        });
+
+        window.addEventListener("storage", function (e) {
+            if (e.key === STORAGE_KEY && (e.newValue === "light" || e.newValue === "dark")) {
+                applyTheme(e.newValue, false);
+            }
+        });
+
+        window.addEventListener("pageshow", function () {
+            const latestTheme = getStoredTheme() || "dark";
+            if (latestTheme !== getCurrentTheme()) {
+                applyTheme(latestTheme, false);
+            }
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initThemeToggle);
+    } else {
+        initThemeToggle();
+    }
+})();

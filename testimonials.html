@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="utf-8">
+    <meta name="color-scheme" content="dark">
+    <script>try{var t=localStorage.getItem("globalx-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="light"?"#FAFAFA":"#05070B";}}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Client Reviews & Testimonials | GLOBALX Software</title>
     <meta name="description"
@@ -70,7 +72,7 @@
     <link href="css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Premium Stylesheet -->
-    <link href="css/style.css?v=7.9" rel="stylesheet">
+    <link href="css/style.css?v=8.8" rel="stylesheet">
 
     <!-- BreadcrumbList Schema -->
     <script type="application/ld+json">
@@ -114,11 +116,28 @@
         <nav class="navbar navbar-expand-lg navbar-dark">
             <div class="container">
                 <a href="index.html" class="navbar-brand p-0">
-                    <img src="img/logo-trans.png?v=4.0" alt="GlobalX" class="navbar-logo">
+                    <span class="brand-logo-wrap">
+                        <img src="img/logo-trans.png?v=4.0" alt="GlobalX" class="navbar-logo logo-dark">
+                        <img src="img/logo-light.png?v=1.0" alt="GlobalX" class="navbar-logo logo-light">
+                    </span>
                 </a>
             
                 <div class="d-flex align-items-center ms-auto d-lg-none">
-<a href="contact.html" class="consultation-icon me-3">
+<button type="button" class="theme-toggle-btn me-3" aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
+                    <span class="theme-toggle-track">
+                        <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </span>
+                        <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        </span>
+                        <span class="theme-toggle-thumb" aria-hidden="true">
+                            <svg class="thumb-svg-moon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                            <svg class="thumb-svg-sun" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        </span>
+                    </span>
+                </button>
+                <a href="contact.html" class="consultation-icon me-3">
                     <i class="bi bi-headset"></i>
                 </a>
                 <button class="navbar-toggler" type="button"
@@ -239,8 +258,23 @@
                         </div>
 
                         <a href="contact.html" class="nav-item nav-link">CONTACT</a>
+                        <a href="learn.html" target="_blank" rel="noopener noreferrer" class="nav-item nav-link">LEARN</a>
                     </div>
                     <!-- Desktop -->
+                <button type="button" class="theme-toggle-btn ms-3 d-none d-lg-inline-flex" aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
+                    <span class="theme-toggle-track">
+                        <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </span>
+                        <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        </span>
+                        <span class="theme-toggle-thumb" aria-hidden="true">
+                            <svg class="thumb-svg-moon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                            <svg class="thumb-svg-sun" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        </span>
+                    </span>
+                </button>
                 <a href="contact.html" class="btn btn-gradient consultation-btn ms-3 d-none d-lg-inline-flex">
                     <i class="bi bi-headset"></i>
                     <span>Get Consultation</span>
@@ -425,8 +459,10 @@
             <div class="row g-5">
                 <div class="col-lg-3 col-md-6">
                     <div class="footer-logo mb-4 text-center text-md-start">
-                        <img src="img/logo-trans.png?v=4.0" alt="GlobalX Logo"
-                            class="footer-brand-logo mx-auto mx-md-0 d-block">
+                        <span class="brand-logo-wrap mx-auto mx-md-0">
+                            <img src="img/logo-trans.png?v=4.0" alt="GlobalX Logo" class="footer-brand-logo logo-dark">
+                            <img src="img/logo-light.png?v=1.0" alt="GlobalX Logo" class="footer-brand-logo logo-light">
+                        </span>
                     </div>
 
                     <p class="mb-4">Building digital solutions for tomorrow. We build secure, scalable, and modern
@@ -455,6 +491,7 @@
                 <div class="col-lg-2 col-md-6">
                     <h5 class="text-white mb-4">Resources</h5>
                     <ul class="footer-links">
+                        <li><a href="learn.html" target="_blank" rel="noopener noreferrer">GlobalX Learn</a></li>
                         <li><a href="portfolio.html">Products</a></li>
                         <li><a href="student-projects.html">Student Projects</a></li>
                         <li><a href="pricing.html">Pricing Plans</a></li>
@@ -548,7 +585,7 @@
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
 
     <!-- Custom Javascript -->
-    <script src="js/main.js?v=7.1"></script>
+    <script src="js/main.js?v=8.7"></script>
 </body>
 
 </html>

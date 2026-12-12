@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="dark">
+    <script>try{var t=localStorage.getItem("globalx-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="light"?"#FAFAFA":"#05070B";}}catch(e){}</script>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>GlobalX Learn | Engineering Curriculum &amp; Documentation</title>
+    <meta name="description"
+        content="Official GlobalX engineering documentation and structured technical tracks across Systems, AI, Cloud, Cyber Security, and Architecture.">
+    <meta name="author" content="GLOBALX Software">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://globalxsoftware.vercel.app/learn.html">
+
+    <link rel="icon" type="image/x-icon" href="https://globalxsoftware.vercel.app/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://globalxsoftware.vercel.app/img/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://globalxsoftware.vercel.app/img/icon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://globalxsoftware.vercel.app/img/apple-touch-icon.png">
+    <meta name="theme-color" content="#05070B">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css?v=9.4" rel="stylesheet">
+</head>
+
+<body class="learn-platform">
+    <!-- Minimal Standalone Platform Header -->
+    <header class="lp-header">
+        <div class="lp-header-inner">
+            <div class="lp-header-left">
+                <button type="button" class="lp-drawer-btn" id="lpDrawerBtn" aria-label="Open course modules"
+                    aria-expanded="false" hidden>
+                    <i class="fa fa-bars"></i>
+                </button>
+                <button type="button" class="lp-brand" data-go-catalog="true" title="All Courses">
+                    <span class="brand-logo-wrap">
+                        <img src="img/logo-trans.png?v=4.0" alt="GlobalX" class="navbar-logo logo-dark">
+                        <img src="img/logo-light.png?v=1.0" alt="GlobalX" class="navbar-logo logo-light">
+                    </span>
+                    <span class="lp-brand-tag">LEARN</span>
+                </button>
+            </div>
+
+            <div class="lp-search-box">
+                <i class="fa fa-search" aria-hidden="true"></i>
+                <input type="search" id="lpSearchInput" class="lp-search-input"
+                    placeholder="Search courses or modules..." aria-label="Search courses or modules">
+            </div>
+
+            <div class="lp-header-right">
+                <button type="button" class="theme-toggle-btn" aria-label="Switch to light theme" aria-pressed="false"
+                    title="Toggle Light / Dark Theme">
+                    <span class="theme-toggle-track">
+                        <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                            </svg>
+                        </span>
+                        <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4.5" />
+                                <path
+                                    d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                            </svg>
+                        </span>
+                        <span class="theme-toggle-thumb" aria-hidden="true">
+                            <svg class="thumb-svg-moon" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                            </svg>
+                            <svg class="thumb-svg-sun" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4.5" />
+                                <path
+                                    d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                            </svg>
+                        </span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Standalone Platform Root (Course Catalog OR Active Course Workspace) -->
+    <div id="lpAppRoot"></div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="js/main.js?v=8.7"></script>
+    <script src="js/learn-catalog.js?v=2.1"></script>
+    <script src="js/learn-app.js?v=5.3"></script>
+</body>
+
+</html>

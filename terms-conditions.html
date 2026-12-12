@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="utf-8">
+    <meta name="color-scheme" content="dark">
+    <script>try{var t=localStorage.getItem("globalx-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="light"?"#FAFAFA":"#05070B";}}catch(e){}</script>
     <title>Terms & Conditions | GLOBALX Software</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="robots" content="index, follow">
@@ -62,7 +64,7 @@
     <link href="css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Premium Stylesheet -->
-    <link href="css/style.css?v=7.9" rel="stylesheet">
+    <link href="css/style.css?v=8.8" rel="stylesheet">
 
     <!-- Structured Data (Schema.org) -->
     <script type="application/ld+json">
@@ -100,11 +102,28 @@
         <nav class="navbar navbar-expand-lg navbar-dark">
             <div class="container">
                 <a href="index.html" class="navbar-brand p-0">
-                    <img src="img/logo-trans.png?v=4.0" alt="GlobalX" class="navbar-logo">
+                    <span class="brand-logo-wrap">
+                        <img src="img/logo-trans.png?v=4.0" alt="GlobalX" class="navbar-logo logo-dark">
+                        <img src="img/logo-light.png?v=1.0" alt="GlobalX" class="navbar-logo logo-light">
+                    </span>
                 </a>
 
                 <div class="d-flex align-items-center ms-auto d-lg-none">
-                    <a href="contact.html" class="consultation-icon me-3">
+                    <button type="button" class="theme-toggle-btn me-3" aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
+                    <span class="theme-toggle-track">
+                        <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </span>
+                        <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        </span>
+                        <span class="theme-toggle-thumb" aria-hidden="true">
+                            <svg class="thumb-svg-moon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                            <svg class="thumb-svg-sun" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        </span>
+                    </span>
+                </button>
+                <a href="contact.html" class="consultation-icon me-3">
                         <i class="bi bi-headset"></i>
                     </a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -299,9 +318,24 @@
                         </div>
 
                         <a href="contact.html" class="nav-item nav-link">CONTACT</a>
+                        <a href="learn.html" target="_blank" rel="noopener noreferrer" class="nav-item nav-link">LEARN</a>
                     </div>
                     <!-- Desktop -->
-                    <a href="contact.html" class="btn btn-gradient consultation-btn ms-3 d-none d-lg-inline-flex">
+                    <button type="button" class="theme-toggle-btn ms-3 d-none d-lg-inline-flex" aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
+                    <span class="theme-toggle-track">
+                        <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </span>
+                        <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        </span>
+                        <span class="theme-toggle-thumb" aria-hidden="true">
+                            <svg class="thumb-svg-moon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                            <svg class="thumb-svg-sun" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        </span>
+                    </span>
+                </button>
+                <a href="contact.html" class="btn btn-gradient consultation-btn ms-3 d-none d-lg-inline-flex">
                         <i class="bi bi-headset"></i>
                         <span>Get Consultation</span>
                     </a>
@@ -337,7 +371,7 @@
                     <div class="border-bottom border-secondary-subtle pb-4 mb-4">
                         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
                             <span class="badge px-3 py-2 rounded-pill small fw-semibold"
-                                style="background: rgba(0, 210, 255, 0.1); color: var(--primary-glow); border: 1px solid rgba(0, 210, 255, 0.25);">
+                                style="background: var(--accent-cyan-subtle); color: var(--primary-glow); border: 1px solid var(--accent-cyan-border);">
                                 <i class="fa fa-file-contract me-1"></i> User Agreement & Terms
                             </span>
                             <span class="small text-muted" style="font-family: var(--font-mono); font-size: 13px;">
@@ -358,7 +392,7 @@
                         <h5 class="text-white mb-3 d-flex align-items-center fw-semibold"
                             style="letter-spacing: -0.01em;">
                             <span class="badge rounded-circle me-3"
-                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: rgba(0, 210, 255, 0.1); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">01</span>
+                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-cyan-subtle); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">01</span>
                             Our Services
                         </h5>
                         <p class="text-muted mb-3" style="line-height: 1.8; font-size: 14.5px;">
@@ -366,29 +400,25 @@
                         </p>
                         <div class="row g-2 mb-2">
                             <div class="col-sm-6">
-                                <div class="p-3 rounded-3 h-100"
-                                    style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);">
+                                <div class="p-3 rounded-3 h-100 legal-info-box">
                                     <div class="text-white fw-medium small mb-1"><i class="fa fa-laptop-code text-primary me-2"></i>Custom Web & SaaS Apps</div>
                                     <span class="text-muted small">Modern React, Next.js, and Java Spring Boot platforms</span>
                                 </div>
                             </div>
                             <div class="col-sm-6">
-                                <div class="p-3 rounded-3 h-100"
-                                    style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);">
+                                <div class="p-3 rounded-3 h-100 legal-info-box">
                                     <div class="text-white fw-medium small mb-1"><i class="fa fa-mobile-alt text-primary me-2"></i>Mobile Applications</div>
                                     <span class="text-muted small">iOS & Android cross-platform solutions</span>
                                 </div>
                             </div>
                             <div class="col-sm-6">
-                                <div class="p-3 rounded-3 h-100"
-                                    style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);">
+                                <div class="p-3 rounded-3 h-100 legal-info-box">
                                     <div class="text-white fw-medium small mb-1"><i class="fa fa-cubes text-primary me-2"></i>Enterprise ERP & Automation</div>
                                     <span class="text-muted small">Custom business workflows, billing, and CRM</span>
                                 </div>
                             </div>
                             <div class="col-sm-6">
-                                <div class="p-3 rounded-3 h-100"
-                                    style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);">
+                                <div class="p-3 rounded-3 h-100 legal-info-box">
                                     <div class="text-white fw-medium small mb-1"><i class="fa fa-graduation-cap text-primary me-2"></i>Academic Project Support</div>
                                     <span class="text-muted small">Engineering mentorship for final-year students</span>
                                 </div>
@@ -402,7 +432,7 @@
                     <div class="mb-4">
                         <h5 class="text-white mb-3 d-flex align-items-center fw-semibold">
                             <span class="badge rounded-circle me-3"
-                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: rgba(0, 210, 255, 0.1); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">02</span>
+                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-cyan-subtle); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">02</span>
                             Project Quotations & Scope
                         </h5>
                         <p class="text-muted mb-0" style="line-height: 1.8; font-size: 14.5px;">
@@ -418,7 +448,7 @@
                     <div class="mb-4">
                         <h5 class="text-white mb-3 d-flex align-items-center fw-semibold">
                             <span class="badge rounded-circle me-3"
-                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: rgba(0, 210, 255, 0.1); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">03</span>
+                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-cyan-subtle); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">03</span>
                             Client Responsibilities
                         </h5>
                         <ul class="list-unstyled d-flex flex-column gap-2 text-muted mb-0 ps-1"
@@ -440,7 +470,7 @@
                     <div class="mb-4">
                         <h5 class="text-white mb-3 d-flex align-items-center fw-semibold">
                             <span class="badge rounded-circle me-3"
-                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: rgba(0, 210, 255, 0.1); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">04</span>
+                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-cyan-subtle); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">04</span>
                             Payment Terms & Milestone Schedules
                         </h5>
                         <p class="text-muted mb-3" style="line-height: 1.8; font-size: 14.5px;">
@@ -463,7 +493,7 @@
                     <div class="mb-4">
                         <h5 class="text-white mb-3 d-flex align-items-center fw-semibold">
                             <span class="badge rounded-circle me-3"
-                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: rgba(0, 210, 255, 0.1); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">05</span>
+                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-cyan-subtle); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">05</span>
                             Intellectual Property Rights
                         </h5>
                         <p class="text-muted mb-0" style="line-height: 1.8; font-size: 14.5px;">
@@ -479,7 +509,7 @@
                     <div class="mb-4">
                         <h5 class="text-white mb-3 d-flex align-items-center fw-semibold">
                             <span class="badge rounded-circle me-3"
-                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: rgba(0, 210, 255, 0.1); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">06</span>
+                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-cyan-subtle); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">06</span>
                             Confidentiality & Non-Disclosure
                         </h5>
                         <p class="text-muted mb-0" style="line-height: 1.8; font-size: 14.5px;">
@@ -495,7 +525,7 @@
                     <div class="mb-4">
                         <h5 class="text-white mb-3 d-flex align-items-center fw-semibold">
                             <span class="badge rounded-circle me-3"
-                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: rgba(0, 210, 255, 0.1); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">07</span>
+                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-cyan-subtle); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">07</span>
                             Limitation of Liability
                         </h5>
                         <p class="text-muted mb-0" style="line-height: 1.8; font-size: 14.5px;">
@@ -511,7 +541,7 @@
                     <div class="mb-4">
                         <h5 class="text-white mb-3 d-flex align-items-center fw-semibold">
                             <span class="badge rounded-circle me-3"
-                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: rgba(0, 210, 255, 0.1); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">08</span>
+                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-cyan-subtle); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">08</span>
                             Service Availability & SLA
                         </h5>
                         <p class="text-muted mb-0" style="line-height: 1.8; font-size: 14.5px;">
@@ -527,7 +557,7 @@
                     <div class="mb-4">
                         <h5 class="text-white mb-3 d-flex align-items-center fw-semibold">
                             <span class="badge rounded-circle me-3"
-                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: rgba(0, 210, 255, 0.1); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">09</span>
+                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-cyan-subtle); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">09</span>
                             Changes to Terms
                         </h5>
                         <p class="text-muted mb-0" style="line-height: 1.8; font-size: 14.5px;">
@@ -543,7 +573,7 @@
                     <div class="mb-4">
                         <h5 class="text-white mb-3 d-flex align-items-center fw-semibold">
                             <span class="badge rounded-circle me-3"
-                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: rgba(0, 210, 255, 0.1); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">10</span>
+                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-cyan-subtle); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">10</span>
                             Governing Law & Jurisdiction
                         </h5>
                         <p class="text-muted mb-0" style="line-height: 1.8; font-size: 14.5px;">
@@ -559,20 +589,19 @@
                     <div>
                         <h5 class="text-white mb-3 d-flex align-items-center fw-semibold">
                             <span class="badge rounded-circle me-3"
-                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: rgba(0, 210, 255, 0.1); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">11</span>
+                                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-cyan-subtle); color: var(--primary-glow); font-family: var(--font-mono); font-size: 13px;">11</span>
                             Contact Us
                         </h5>
                         <p class="text-muted mb-3" style="line-height: 1.8; font-size: 14.5px;">
                             For any inquiries, commercial clarifications, or contractual questions regarding these terms, please contact:
                         </p>
 
-                        <div class="p-4 rounded-3"
-                            style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08);">
+                        <div class="p-4 rounded-3 legal-info-box">
                             <div class="row g-4 align-items-center">
                                 <div class="col-lg-4 col-md-6">
                                     <div class="d-flex align-items-start gap-3">
                                         <div class="p-2 rounded-2 text-primary"
-                                            style="background: rgba(0, 210, 255, 0.1); font-size: 18px;">
+                                            style="background: var(--accent-cyan-subtle); font-size: 18px;">
                                             <i class="fa fa-envelope"></i>
                                         </div>
                                         <div>
@@ -588,7 +617,7 @@
                                 <div class="col-lg-3 col-md-6">
                                     <div class="d-flex align-items-start gap-3">
                                         <div class="p-2 rounded-2 text-primary"
-                                            style="background: rgba(0, 210, 255, 0.1); font-size: 18px;">
+                                            style="background: var(--accent-cyan-subtle); font-size: 18px;">
                                             <i class="fa fa-phone-alt"></i>
                                         </div>
                                         <div>
@@ -604,7 +633,7 @@
                                 <div class="col-lg-5 col-md-12">
                                     <div class="d-flex align-items-start gap-3">
                                         <div class="p-2 rounded-2 text-primary"
-                                            style="background: rgba(0, 210, 255, 0.1); font-size: 18px;">
+                                            style="background: var(--accent-cyan-subtle); font-size: 18px;">
                                             <i class="fa fa-map-marker-alt"></i>
                                         </div>
                                         <div>
@@ -632,8 +661,10 @@
             <div class="row g-5">
                 <div class="col-lg-3 col-md-6">
                     <div class="footer-logo mb-4 text-center text-md-start">
-                        <img src="img/logo-trans.png?v=4.0" alt="GlobalX Logo"
-                            class="footer-brand-logo mx-auto mx-md-0 d-block">
+                        <span class="brand-logo-wrap mx-auto mx-md-0">
+                            <img src="img/logo-trans.png?v=4.0" alt="GlobalX Logo" class="footer-brand-logo logo-dark">
+                            <img src="img/logo-light.png?v=1.0" alt="GlobalX Logo" class="footer-brand-logo logo-light">
+                        </span>
                     </div>
 
                     <p class="mb-4">Building digital solutions for tomorrow. We build secure, scalable, and modern
@@ -662,6 +693,7 @@
                 <div class="col-lg-2 col-md-6">
                     <h5 class="text-white mb-4">Resources</h5>
                     <ul class="footer-links">
+                        <li><a href="learn.html" target="_blank" rel="noopener noreferrer">GlobalX Learn</a></li>
                         <li><a href="portfolio.html">Products</a></li>
                         <li><a href="student-projects.html">Student Projects</a></li>
                         <li><a href="pricing.html">Pricing Plans</a></li>
@@ -752,7 +784,7 @@
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
 
     <!-- Custom Javascript -->
-    <script src="js/main.js?v=7.1"></script>
+    <script src="js/main.js?v=8.7"></script>
 </body>
 
 </html>
