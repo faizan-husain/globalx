@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="color-scheme" content="dark">
-    <script>try{var t=localStorage.getItem("globalx-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="light"?"#FAFAFA":"#05070B";}}catch(e){}</script>
+    <script>try{var t=localStorage.getItem("globalx-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="light"?"#F5F5F7":"#05070B";}}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Website & Custom Software Development Services | GLOBALX Software</title>
     <meta name="description"
@@ -78,7 +78,7 @@
     <link href="css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Premium Stylesheet -->
-    <link href="css/style.css?v=8.8" rel="stylesheet">
+    <link href="css/style.css?v=12.2" rel="stylesheet">
 
     <!-- BreadcrumbList Schema -->
     <script type="application/ld+json">
@@ -187,7 +187,8 @@
                 </a>
             
                 <div class="d-flex align-items-center ms-auto d-lg-none">
-<button type="button" class="theme-toggle-btn me-3" aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
+<div class="gx-lang-mount me-2" data-gx-lang-switcher="mobile"></div>
+                    <button type="button" class="theme-toggle-btn me-3" aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
                     <span class="theme-toggle-track">
                         <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
                             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -201,9 +202,6 @@
                         </span>
                     </span>
                 </button>
-                <a href="contact.html" class="consultation-icon me-3">
-                    <i class="bi bi-headset"></i>
-                </a>
                 <button class="navbar-toggler" type="button"
                         data-bs-toggle="collapse"
                         data-bs-target="#navbarCollapse"
@@ -322,9 +320,9 @@
                         </div>
 
                         <a href="contact.html" class="nav-item nav-link">CONTACT</a>
-                        <a href="learn.html" target="_blank" rel="noopener noreferrer" class="nav-item nav-link">LEARN</a>
                     </div>
                     <!-- Desktop -->
+                <div class="gx-lang-mount ms-3 d-none d-lg-inline-flex" data-gx-lang-switcher="desktop"></div>
                 <button type="button" class="theme-toggle-btn ms-3 d-none d-lg-inline-flex" aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
                     <span class="theme-toggle-track">
                         <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
@@ -339,10 +337,6 @@
                         </span>
                     </span>
                 </button>
-                <a href="contact.html" class="btn btn-gradient consultation-btn ms-3 d-none d-lg-inline-flex">
-                    <i class="bi bi-headset"></i>
-                    <span>Get Consultation</span>
-                </a>
 
             </div>
                     </div>
@@ -496,7 +490,7 @@
                         <h3 class="card-title">Maintenance & SLA Support</h3>
                         <p class="card-desc">Ensure your mission-critical software systems remain hardened, continuously patched, high-speed, and guaranteed zero-downtime.</p>
                         <ul class="card-feature-list">
-                            <li><i class="fa fa-chevron-right"></i> 24×7 AMC SLA Technical Support Coverage</li>
+                            <li><i class="fa fa-chevron-right"></i> 24ÃƒÆ’Ã¢â‚¬â€7 AMC SLA Technical Support Coverage</li>
                             <li><i class="fa fa-chevron-right"></i> Proactive Security Patching & Version Upgrades</li>
                             <li><i class="fa fa-chevron-right"></i> Rapid Incident Response & Hot-Fix Deployments</li>
                             <li><i class="fa fa-chevron-right"></i> Automated Daily Cloud Backups & Disaster Recovery</li>
@@ -576,12 +570,13 @@
                         <li><a href="privacy-policy.html">Privacy Policy</a></li>
                         <li><a href="terms-conditions.html">Term & Conditions</a></li>
                         <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="cookie-policy.html">Cookie Policy</a></li>
+                        <li><button type="button" class="gx-footer-cookie-btn" data-gx-cookie-open>Cookie Settings</button></li>
                     </ul>
                 </div>
                 <div class="col-lg-2 col-md-6">
                     <h5 class="text-white mb-4">Resources</h5>
                     <ul class="footer-links">
-                        <li><a href="learn.html" target="_blank" rel="noopener noreferrer">GlobalX Learn</a></li>
                         <li><a href="portfolio.html">Products</a></li>
                         <li><a href="student-projects.html">Student Projects</a></li>
                         <li><a href="pricing.html">Pricing Plans</a></li>
@@ -651,6 +646,7 @@
                     <p class="mb-0 small text-muted">&copy; 2026 GlobalX. All Rights Reserved.</p>
                 </div>
             </div>
+            </div>
         </div>
     </footer>
     <!-- Footer End -->
@@ -675,7 +671,9 @@
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
 
     <!-- Custom Javascript -->
-    <script src="js/main.js?v=8.7"></script>
+    <script src="js/main.js?v=10.1"></script>
+    <script src="js/i18n.js?v=1.4"></script>
+    <script src="js/cookie-consent.js?v=1.0"></script>
 </body>
 
 </html>

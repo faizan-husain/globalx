@@ -4,8 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="color-scheme" content="dark">
-    <script>try{var t=localStorage.getItem("globalx-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="light"?"#FAFAFA":"#05070B";}}catch(e){}</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <script>try { var t = localStorage.getItem("globalx-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); document.querySelector('meta[name="color-scheme"]').content = t; var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = t === "light" ? "#F5F5F7" : "#05070B"; } } catch (e) { }</script>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Modern Tech Stack & Architecture | GLOBALX Software</title>
     <meta name="description"
         content="Explore the production technology stack at GLOBALX Software: React, Next.js, Node.js, Java Spring Boot, MySQL, PostgreSQL, cloud platforms, and clean API design.">
@@ -72,7 +73,7 @@
     <link href="css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Premium Stylesheet -->
-    <link href="css/style.css?v=8.8" rel="stylesheet">
+    <link href="css/style.css?v=12.2" rel="stylesheet">
 
     <!-- BreadcrumbList Schema -->
     <script type="application/ld+json">
@@ -106,7 +107,8 @@
     <div class="ambient-glow glow-secondary"></div>
 
     <!-- Spinner Start -->
-    <div id="spinner" class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div id="spinner"
+        class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
         <div class="spinner"></div>
     </div>
     <!-- Spinner End -->
@@ -121,38 +123,53 @@
                         <img src="img/logo-light.png?v=1.0" alt="GlobalX" class="navbar-logo logo-light">
                     </span>
                 </a>
-            
-                <div class="d-flex align-items-center ms-auto d-lg-none">
-<button type="button" class="theme-toggle-btn me-3" aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
-                    <span class="theme-toggle-track">
-                        <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                        </span>
-                        <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                        </span>
-                        <span class="theme-toggle-thumb" aria-hidden="true">
-                            <svg class="thumb-svg-moon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                            <svg class="thumb-svg-sun" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                        </span>
-                    </span>
-                </button>
-                <a href="contact.html" class="consultation-icon me-3">
-                    <i class="bi bi-headset"></i>
-                </a>
-                <button class="navbar-toggler" type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#navbarCollapse"
-                        aria-label="Toggle navigation">
-                    <span class="fa fa-bars"></span>
-                </button>
-            </div>
 
-            <div class="collapse navbar-collapse" id="navbarCollapse">
-                <div class="navbar-nav ms-auto py-0">
+                <div class="d-flex align-items-center ms-auto d-lg-none">
+                    <div class="gx-lang-mount me-2" data-gx-lang-switcher="mobile"></div>
+                    <button type="button" class="theme-toggle-btn me-3" aria-label="Switch to light theme"
+                        aria-pressed="false" title="Toggle Light / Dark Theme">
+                        <span class="theme-toggle-track">
+                            <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                                </svg>
+                            </span>
+                            <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4.5" />
+                                    <path
+                                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                                </svg>
+                            </span>
+                            <span class="theme-toggle-thumb" aria-hidden="true">
+                                <svg class="thumb-svg-moon" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                                </svg>
+                                <svg class="thumb-svg-sun" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4.5" />
+                                    <path
+                                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                                </svg>
+                            </span>
+                        </span>
+                    </button>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                        <span class="fa fa-bars"></span>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0">
                         <a href="about.html" class="nav-item nav-link">ABOUT</a>
                         <a href="service.html" class="nav-item nav-link">SERVICES</a>
-                        
+
                         <!-- PRODUCTS Dropdown with Filters -->
                         <div class="nav-item dropdown">
                             <a href="portfolio.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
@@ -161,31 +178,61 @@
                             <div class="dropdown-menu m-0">
                                 <a href="portfolio.html" class="dropdown-item" data-filter="all">
                                     <span>All Products</span>
-                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span>
                                 </a>
                                 <a href="portfolio.html?filter=student" class="dropdown-item" data-filter="student">
                                     <span>Student Projects</span>
-                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span>
                                 </a>
                                 <a href="portfolio.html?filter=web" class="dropdown-item" data-filter="web">
                                     <span>Business Websites</span>
-                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span>
                                 </a>
-                                <a href="portfolio.html?filter=e-commerce" class="dropdown-item" data-filter="e-commerce">
+                                <a href="portfolio.html?filter=e-commerce" class="dropdown-item"
+                                    data-filter="e-commerce">
                                     <span>E-Commerce</span>
-                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span>
                                 </a>
-                                <a href="portfolio.html?filter=mobile-app" class="dropdown-item" data-filter="mobile-app">
+                                <a href="portfolio.html?filter=mobile-app" class="dropdown-item"
+                                    data-filter="mobile-app">
                                     <span>Mobile Apps</span>
-                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span>
                                 </a>
                                 <a href="portfolio.html?filter=software" class="dropdown-item" data-filter="software">
                                     <span>Enterprise Software</span>
-                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span>
                                 </a>
                                 <a href="portfolio.html?filter=saas" class="dropdown-item" data-filter="saas">
                                     <span>SaaS Products</span>
-                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span>
                                 </a>
                             </div>
                         </div>
@@ -198,19 +245,35 @@
                             <div class="dropdown-menu m-0">
                                 <a href="technologies.html" class="dropdown-item active">
                                     <span>Technologies</span>
-                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span>
                                 </a>
                                 <a href="pricing.html" class="dropdown-item">
                                     <span>Pricing</span>
-                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span>
                                 </a>
                                 <a href="testimonials.html" class="dropdown-item">
                                     <span>Testimonials</span>
-                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span>
                                 </a>
                                 <a href="careers.html" class="dropdown-item">
                                     <span>Careers</span>
-                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span>
                                 </a>
                                 <div class="dropdown-divider d-none d-lg-block"></div>
                                 <div class="dropdown-submenu d-none d-lg-block">
@@ -221,15 +284,30 @@
                                     <div class="dropdown-menu submenu">
                                         <a href="privacy-policy.html" class="dropdown-item">
                                             <span>Privacy Policy</span>
-                                            <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                            <span class="dropdown-item-arrow"><svg width="11" height="11"
+                                                    viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor"
+                                                        stroke-width="1.5" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </svg></span>
                                         </a>
                                         <a href="terms-conditions.html" class="dropdown-item">
                                             <span>Terms & Conditions</span>
-                                            <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                            <span class="dropdown-item-arrow"><svg width="11" height="11"
+                                                    viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor"
+                                                        stroke-width="1.5" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </svg></span>
                                         </a>
                                         <a href="disclaimer.html" class="dropdown-item">
                                             <span>Disclaimer</span>
-                                            <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                            <span class="dropdown-item-arrow"><svg width="11" height="11"
+                                                    viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor"
+                                                        stroke-width="1.5" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </svg></span>
                                         </a>
                                     </div>
                                 </div>
@@ -244,46 +322,73 @@
                             <div class="dropdown-menu m-0">
                                 <a href="privacy-policy.html" class="dropdown-item">
                                     <span>Privacy Policy</span>
-                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span>
                                 </a>
                                 <a href="terms-conditions.html" class="dropdown-item">
                                     <span>Terms & Conditions</span>
-                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span>
                                 </a>
                                 <a href="disclaimer.html" class="dropdown-item">
                                     <span>Disclaimer</span>
-                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                    <span class="dropdown-item-arrow"><svg width="11" height="11" viewBox="0 0 12 12"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span>
                                 </a>
                             </div>
                         </div>
 
                         <a href="contact.html" class="nav-item nav-link">CONTACT</a>
-                        <a href="learn.html" target="_blank" rel="noopener noreferrer" class="nav-item nav-link">LEARN</a>
                     </div>
                     <!-- Desktop -->
-                <button type="button" class="theme-toggle-btn ms-3 d-none d-lg-inline-flex" aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
-                    <span class="theme-toggle-track">
-                        <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <div class="gx-lang-mount ms-3 d-none d-lg-inline-flex" data-gx-lang-switcher="desktop"></div>
+                    <button type="button" class="theme-toggle-btn ms-3 d-none d-lg-inline-flex"
+                        aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
+                        <span class="theme-toggle-track">
+                            <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                                </svg>
+                            </span>
+                            <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4.5" />
+                                    <path
+                                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                                </svg>
+                            </span>
+                            <span class="theme-toggle-thumb" aria-hidden="true">
+                                <svg class="thumb-svg-moon" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                                </svg>
+                                <svg class="thumb-svg-sun" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4.5" />
+                                    <path
+                                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                                </svg>
+                            </span>
                         </span>
-                        <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                        </span>
-                        <span class="theme-toggle-thumb" aria-hidden="true">
-                            <svg class="thumb-svg-moon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                            <svg class="thumb-svg-sun" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                        </span>
-                    </span>
-                </button>
-                <a href="contact.html" class="btn btn-gradient consultation-btn ms-3 d-none d-lg-inline-flex">
-                    <i class="bi bi-headset"></i>
-                    <span>Get Consultation</span>
-                </a>
+                    </button>
 
+                </div>
             </div>
-                    </div>
         </nav>
-    <!-- Navbar End -->
+        <!-- Navbar End -->
 
         <!-- Page Header Start -->
         <div class="page-banner text-center">
@@ -306,8 +411,10 @@
         <div class="container py-5">
             <div class="section-header">
                 <span class="section-subtitle">Our Tools</span>
-                <h2 class="section-main-title text-white">High-Performance <span class="gradient-text">Developer Ecosystem</span></h2>
-                <p class="section-desc">We build clean, robust architectures using industry standard frameworks ensuring secure, lightning-fast application launches.</p>
+                <h2 class="section-main-title text-white">High-Performance <span class="gradient-text">Developer
+                        Ecosystem</span></h2>
+                <p class="section-desc">We build clean, robust architectures using industry standard frameworks ensuring
+                    secure, lightning-fast application launches.</p>
             </div>
 
             <!-- Frontend Cards -->
@@ -334,11 +441,12 @@
                         <p class="small text-muted mb-0">Modern ES6+ coding standard for dynamic logic.</p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-3 col-md-6 wow zoomIn" data-wow-delay="0.3s">
                     <div class="glass-card tech-grid-card tech-card-hover-cyan">
                         <div class="tech-icon-container">
-                            <img src="https://cdn.simpleicons.org/typescript/3178C6" alt="TypeScript" width="28" height="28">
+                            <img src="https://cdn.simpleicons.org/typescript/3178C6" alt="TypeScript" width="28"
+                                height="28">
                         </div>
                         <h5 class="text-white mb-1">TypeScript</h5>
                         <p class="small text-muted mb-0">
@@ -423,7 +531,8 @@
                     <div class="glass-card tech-grid-card tech-card-hover-green">
                         <div class="tech-icon-container"><i class="fab fa-envira" style="color: #47a248;"></i></div>
                         <h5 class="text-white mb-1">MongoDB</h5>
-                        <p class="small text-muted mb-0">NoSQL document database optimized for flexible data structures.</p>
+                        <p class="small text-muted mb-0">NoSQL document database optimized for flexible data structures.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -482,7 +591,8 @@
                     <div class="glass-card tech-grid-card tech-card-hover-orange">
                         <div class="tech-icon-container"><i class="fa fa-paper-plane" style="color: #ff6c37;"></i></div>
                         <h5 class="text-white mb-1">Postman</h5>
-                        <p class="small text-muted mb-0">API endpoint testing, routing reviews, and sanitization checking.</p>
+                        <p class="small text-muted mb-0">API endpoint testing, routing reviews, and sanitization
+                            checking.</p>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6 wow zoomIn" data-wow-delay="0.4s">
@@ -501,7 +611,8 @@
     <div class="container py-5 wow fadeInUp" data-wow-delay="0.1s">
         <div class="cta-banner">
             <h2 class="text-white display-5 fw-bold mb-3">Looking to Audit Your Current Tech Stack?</h2>
-            <p class="lead text-muted mb-4 mx-auto" style="max-width: 700px;">Our lead software engineers provide free technical consultation to audit performance bottlenecks and suggest cloud migration workflows.</p>
+            <p class="lead text-muted mb-4 mx-auto" style="max-width: 700px;">Our lead software engineers provide free
+                technical consultation to audit performance bottlenecks and suggest cloud migration workflows.</p>
             <div class="d-flex justify-content-center gap-3">
                 <a href="https://wa.me/919272399002" target="_blank" class="btn btn-outline-glow">Consult an Expert</a>
             </div>
@@ -526,8 +637,10 @@
                     <div class="d-flex">
                         <a class="social-icon-btn" href="#" target="_blank"><i class="fab fa-facebook"></i></a>
                         <a class="social-icon-btn" href="https://www.linkedin.com/company/globalxsoftware/"
-                            target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a class="social-icon-btn" href="https://www.instagram.com/globalx.software/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a class="social-icon-btn" href="https://www.instagram.com/globalx.software/" target="_blank"
+                            rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         <!-- <a class="social-icon-btn" href="#" target="_blank"><i class="fab fa-twitter"></i></a> -->
                     </div>
                 </div>
@@ -542,12 +655,13 @@
                         <li><a href="privacy-policy.html">Privacy Policy</a></li>
                         <li><a href="terms-conditions.html">Term & Conditions</a></li>
                         <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="cookie-policy.html">Cookie Policy</a></li>
+                        <li><button type="button" class="gx-footer-cookie-btn" data-gx-cookie-open>Cookie Settings</button></li>
                     </ul>
                 </div>
                 <div class="col-lg-2 col-md-6">
                     <h5 class="text-white mb-4">Resources</h5>
                     <ul class="footer-links">
-                        <li><a href="learn.html" target="_blank" rel="noopener noreferrer">GlobalX Learn</a></li>
                         <li><a href="portfolio.html">Products</a></li>
                         <li><a href="student-projects.html">Student Projects</a></li>
                         <li><a href="pricing.html">Pricing Plans</a></li>
@@ -641,7 +755,9 @@
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
 
     <!-- Custom Javascript -->
-    <script src="js/main.js?v=8.7"></script>
+    <script src="js/main.js?v=10.1"></script>
+    <script src="js/i18n.js?v=1.4"></script>
+    <script src="js/cookie-consent.js?v=1.0"></script>
 </body>
 
 </html>

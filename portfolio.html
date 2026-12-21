@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="color-scheme" content="dark">
-    <script>try{var t=localStorage.getItem("globalx-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="light"?"#FAFAFA":"#05070B";}}catch(e){}</script>
+    <script>try{var t=localStorage.getItem("globalx-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="light"?"#F5F5F7":"#05070B";}}catch(e){}</script>
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Software Projects & Portfolio | GLOBALX Software</title>
@@ -73,7 +73,7 @@
     <link href="css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Premium Stylesheet -->
-    <link href="css/style.css?v=8.8" rel="stylesheet">
+    <link href="css/style.css?v=12.2" rel="stylesheet">
 
     <!-- BreadcrumbList Schema -->
     <script type="application/ld+json">
@@ -125,6 +125,7 @@
                 </a>
 
                 <div class="d-flex align-items-center ms-auto d-lg-none">
+                    <div class="gx-lang-mount me-2" data-gx-lang-switcher="mobile"></div>
                     <button type="button" class="theme-toggle-btn me-3" aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
                     <span class="theme-toggle-track">
                         <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
@@ -139,9 +140,6 @@
                         </span>
                     </span>
                 </button>
-                <a href="contact.html" class="consultation-icon me-3">
-                        <i class="bi bi-headset"></i>
-                    </a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
                         <span class="fa fa-bars"></span>
@@ -331,10 +329,10 @@
                         </div>
 
                         <a href="contact.html" class="nav-item nav-link">CONTACT</a>
-                        <a href="learn.html" target="_blank" rel="noopener noreferrer" class="nav-item nav-link">LEARN</a>
                     </div>
                     <!-- Desktop -->
-                    <button type="button" class="theme-toggle-btn ms-3 d-none d-lg-inline-flex" aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
+                    <div class="gx-lang-mount ms-3 d-none d-lg-inline-flex" data-gx-lang-switcher="desktop"></div>
+                <button type="button" class="theme-toggle-btn ms-3 d-none d-lg-inline-flex" aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
                     <span class="theme-toggle-track">
                         <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
                             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -348,10 +346,6 @@
                         </span>
                     </span>
                 </button>
-                <a href="contact.html" class="btn btn-gradient consultation-btn ms-3 d-none d-lg-inline-flex">
-                        <i class="bi bi-headset"></i>
-                        <span>Get Consultation</span>
-                    </a>
 
                 </div>
             </div>
@@ -457,7 +451,7 @@
                         </div>
                     </section>
 
-                    <!-- D. Key Features (3–6 clean cards) -->
+                    <!-- D. Key Features (3ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“6 clean cards) -->
                     <section class="gx-detail-features">
                         <div class="d-flex flex-column align-items-start mb-4">
                             <span class="gx-section-label">CAPABILITIES</span>
@@ -598,11 +592,11 @@
                                 <div class="xai-project-info">
                                     <div class="xai-project-meta">
                                         <span class="meta-tag">Enterprise Software</span>
-                                        <span class="meta-dot">·</span>
+                                        <span class="meta-dot">Ãƒâ€šÃ‚Â·</span>
                                         <span class="meta-tech">Java / Spring Boot</span>
                                     </div>
                                     <h3 class="xai-project-title">
-                                        Custom Enterprise Software <span class="xai-title-arrow">›</span>
+                                        Custom Enterprise Software <span class="xai-title-arrow">ÃƒÂ¢Ã¢â€šÂ¬Ã‚Âº</span>
                                     </h3>
                                 </div>
                             </div>
@@ -619,11 +613,11 @@
                                 <div class="xai-project-info">
                                     <div class="xai-project-meta">
                                         <span class="meta-tag">E-Commerce</span>
-                                        <span class="meta-dot">·</span>
+                                        <span class="meta-dot">Ãƒâ€šÃ‚Â·</span>
                                         <span class="meta-tech">Spring Boot & React</span>
                                     </div>
                                     <h3 class="xai-project-title">
-                                        E-Commerce Shop <span class="xai-title-arrow">›</span>
+                                        E-Commerce Shop <span class="xai-title-arrow">ÃƒÂ¢Ã¢â€šÂ¬Ã‚Âº</span>
                                     </h3>
                                 </div>
                             </div>
@@ -640,11 +634,11 @@
                                 <div class="xai-project-info">
                                     <div class="xai-project-meta">
                                         <span class="meta-tag">Business Website</span>
-                                        <span class="meta-dot">·</span>
+                                        <span class="meta-dot">Ãƒâ€šÃ‚Â·</span>
                                         <span class="meta-tech">Next.js & Vue</span>
                                     </div>
                                     <h3 class="xai-project-title">
-                                        Advertising Website <span class="xai-title-arrow">›</span>
+                                        Advertising Website <span class="xai-title-arrow">ÃƒÂ¢Ã¢â€šÂ¬Ã‚Âº</span>
                                     </h3>
                                 </div>
                             </div>
@@ -661,11 +655,11 @@
                                 <div class="xai-project-info">
                                     <div class="xai-project-meta">
                                         <span class="meta-tag">Personal Branding</span>
-                                        <span class="meta-dot">·</span>
+                                        <span class="meta-dot">Ãƒâ€šÃ‚Â·</span>
                                         <span class="meta-tech">HTML5 & Bootstrap</span>
                                     </div>
                                     <h3 class="xai-project-title">
-                                        Resume Portfolio Website <span class="xai-title-arrow">›</span>
+                                        Resume Portfolio Website <span class="xai-title-arrow">ÃƒÂ¢Ã¢â€šÂ¬Ã‚Âº</span>
                                     </h3>
                                 </div>
                             </div>
@@ -682,11 +676,11 @@
                                 <div class="xai-project-info">
                                     <div class="xai-project-meta">
                                         <span class="meta-tag">Corporate</span>
-                                        <span class="meta-dot">·</span>
+                                        <span class="meta-dot">Ãƒâ€šÃ‚Â·</span>
                                         <span class="meta-tech">React & Figma</span>
                                     </div>
                                     <h3 class="xai-project-title">
-                                        Corporate Business Website <span class="xai-title-arrow">›</span>
+                                        Corporate Business Website <span class="xai-title-arrow">ÃƒÂ¢Ã¢â€šÂ¬Ã‚Âº</span>
                                     </h3>
                                 </div>
                             </div>
@@ -703,11 +697,11 @@
                                 <div class="xai-project-info">
                                     <div class="xai-project-meta">
                                         <span class="meta-tag">Luxury E-Commerce</span>
-                                        <span class="meta-dot">·</span>
+                                        <span class="meta-dot">Ãƒâ€šÃ‚Â·</span>
                                         <span class="meta-tech">React & Tailwind</span>
                                     </div>
                                     <h3 class="xai-project-title">
-                                        Premium Black Theme Shop <span class="xai-title-arrow">›</span>
+                                        Premium Black Theme Shop <span class="xai-title-arrow">ÃƒÂ¢Ã¢â€šÂ¬Ã‚Âº</span>
                                     </h3>
                                 </div>
                             </div>
@@ -724,11 +718,11 @@
                                 <div class="xai-project-info">
                                     <div class="xai-project-meta">
                                         <span class="meta-tag">Business Software</span>
-                                        <span class="meta-dot">·</span>
+                                        <span class="meta-dot">Ãƒâ€šÃ‚Â·</span>
                                         <span class="meta-tech">PHP & MySQL</span>
                                     </div>
                                     <h3 class="xai-project-title">
-                                        Car Wash System Pro <span class="xai-title-arrow">›</span>
+                                        Car Wash System Pro <span class="xai-title-arrow">ÃƒÂ¢Ã¢â€šÂ¬Ã‚Âº</span>
                                     </h3>
                                 </div>
                             </div>
@@ -745,11 +739,11 @@
                                 <div class="xai-project-info">
                                     <div class="xai-project-meta">
                                         <span class="meta-tag">Fitness Tech</span>
-                                        <span class="meta-dot">·</span>
+                                        <span class="meta-dot">Ãƒâ€šÃ‚Â·</span>
                                         <span class="meta-tech">PHP & PostgreSQL</span>
                                     </div>
                                     <h3 class="xai-project-title">
-                                        The Gym Manager <span class="xai-title-arrow">›</span>
+                                        The Gym Manager <span class="xai-title-arrow">ÃƒÂ¢Ã¢â€šÂ¬Ã‚Âº</span>
                                     </h3>
                                 </div>
                             </div>
@@ -766,11 +760,11 @@
                                 <div class="xai-project-info">
                                     <div class="xai-project-meta">
                                         <span class="meta-tag">Mobile Applications</span>
-                                        <span class="meta-dot">·</span>
+                                        <span class="meta-dot">Ãƒâ€šÃ‚Â·</span>
                                         <span class="meta-tech">Flutter & Kotlin</span>
                                     </div>
                                     <h3 class="xai-project-title">
-                                        Customize Mobile Apps <span class="xai-title-arrow">›</span>
+                                        Customize Mobile Apps <span class="xai-title-arrow">ÃƒÂ¢Ã¢â€šÂ¬Ã‚Âº</span>
                                     </h3>
                                 </div>
                             </div>
@@ -787,11 +781,11 @@
                                 <div class="xai-project-info">
                                     <div class="xai-project-meta">
                                         <span class="meta-tag">Travel & Tourism</span>
-                                        <span class="meta-dot">·</span>
+                                        <span class="meta-dot">Ãƒâ€šÃ‚Â·</span>
                                         <span class="meta-tech">Node.js & React</span>
                                     </div>
                                     <h3 class="xai-project-title">
-                                        Tourism Booking System <span class="xai-title-arrow">›</span>
+                                        Tourism Booking System <span class="xai-title-arrow">ÃƒÂ¢Ã¢â€šÂ¬Ã‚Âº</span>
                                     </h3>
                                 </div>
                             </div>
@@ -809,11 +803,11 @@
                                 <div class="xai-project-info">
                                     <div class="xai-project-meta">
                                         <span class="meta-tag">SaaS Product</span>
-                                        <span class="meta-dot">·</span>
+                                        <span class="meta-dot">Ãƒâ€šÃ‚Â·</span>
                                         <span class="meta-tech">React & Next.js</span>
                                     </div>
                                     <h3 class="xai-project-title">
-                                        Advance Billing SaaS <span class="xai-title-arrow">›</span>
+                                        Advance Billing SaaS <span class="xai-title-arrow">ÃƒÂ¢Ã¢â€šÂ¬Ã‚Âº</span>
                                     </h3>
                                 </div>
                             </div>
@@ -867,12 +861,13 @@
                             <li><a href="privacy-policy.html">Privacy Policy</a></li>
                             <li><a href="terms-conditions.html">Term & Conditions</a></li>
                             <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="cookie-policy.html">Cookie Policy</a></li>
+                        <li><button type="button" class="gx-footer-cookie-btn" data-gx-cookie-open>Cookie Settings</button></li>
                         </ul>
                     </div>
                     <div class="col-lg-2 col-md-6">
                         <h5 class="text-white mb-4">Resources</h5>
                         <ul class="footer-links">
-                            <li><a href="learn.html" target="_blank" rel="noopener noreferrer">GlobalX Learn</a></li>
                         <li><a href="portfolio.html">Products</a></li>
                             <li><a href="student-projects.html">Student Projects</a></li>
                             <li><a href="pricing.html">Pricing Plans</a></li>
@@ -938,10 +933,11 @@
                     </div>
                 </div>
                 <div class="row mt-5 pt-4 border-top border-secondary-subtle justify-content-center text-center">
-                    <div class="col-md-8">
-                        <p class="mb-0 small text-muted">&copy; 2026 GlobalX. All Rights Reserved.</p>
-                    </div>
+                <div class="col-md-8">
+                    <p class="mb-0 small text-muted">&copy; 2026 GlobalX. All Rights Reserved.</p>
                 </div>
+            </div>
+            </div>
             </div>
         </footer>
         <!-- Footer End -->
@@ -966,7 +962,9 @@
         <script src="lib/owlcarousel/owl.carousel.min.js"></script>
 
         <!-- Custom Javascript -->
-        <script src="js/main.js?v=8.7"></script>
+        <script src="js/main.js?v=10.1"></script>
+    <script src="js/i18n.js?v=1.4"></script>
+    <script src="js/cookie-consent.js?v=1.0"></script>
 
         <!-- Direct Fail-Safe Portfolio Click & Hash Handler -->
         <script>

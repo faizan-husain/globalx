@@ -859,8 +859,29 @@ $(document).on('keydown', function(e) {
 const POPUP_DELAY = 20000; // 20 seconds
 const DISMISS_DAYS = 7;
 
+function isCookieBannerBlocking() {
+    const banner = document.getElementById("gxCookieBanner");
+    if (banner && !banner.hidden) {
+        return true;
+    }
+    if (window.GlobalXConsent && typeof window.GlobalXConsent.getState === "function") {
+        const st = window.GlobalXConsent.getState();
+        if (!st || !st.timestamp) return true;
+    } else {
+        try {
+            if (!localStorage.getItem("globalx-cookie-consent")) return true;
+        } catch (e) {
+            return true;
+        }
+    }
+    return false;
+}
+
 // Check if popup should be shown
 function shouldShowPopup() {
+    if (isCookieBannerBlocking()) {
+        return false;
+    }
 
     // User already clicked Get Started
     if (localStorage.getItem("consultationStarted")) {
@@ -882,13 +903,33 @@ function shouldShowPopup() {
 
 // Show popup
 function showConsultationPopup() {
-    if (!shouldShowPopup()) return;
     var popup = document.getElementById("consultationPopup");
-    if (popup) popup.style.display = "block";
+    if (!popup) return;
+    if (!shouldShowPopup()) {
+        popup.classList.remove("is-open");
+        popup.style.display = "none";
+        return;
+    }
+    popup.style.display = "";
+    popup.classList.add("is-open");
 }
 
 // Timer
-const popupTimer = setTimeout(showConsultationPopup, POPUP_DELAY);
+let popupTimer = setTimeout(showConsultationPopup, POPUP_DELAY);
+
+// Once cookie consent is saved and banner closes, schedule consultation popup cleanly
+window.addEventListener("globalx:consentchange", function () {
+    if (isCookieBannerBlocking()) {
+        var popup = document.getElementById("consultationPopup");
+        if (popup) {
+            popup.classList.remove("is-open");
+            popup.style.display = "none";
+        }
+        return;
+    }
+    clearTimeout(popupTimer);
+    popupTimer = setTimeout(showConsultationPopup, POPUP_DELAY);
+});
 
 // Scroll trigger
 window.addEventListener("scroll", function () {
@@ -899,7 +940,7 @@ window.addEventListener("scroll", function () {
         clearTimeout(popupTimer);
         showConsultationPopup();
     }
-}, { once: true });
+});
 
 
 // =========================
@@ -910,7 +951,10 @@ if (dismissBtn) {
     dismissBtn.addEventListener("click", function (e) {
         e.preventDefault();
         var popup = document.getElementById("consultationPopup");
-        if (popup) popup.style.display = "none";
+        if (popup) {
+            popup.classList.remove("is-open");
+            popup.style.display = "none";
+        }
         localStorage.setItem("consultationDismissed", Date.now());
     });
 }
@@ -1198,7 +1242,7 @@ if (document.readyState === "loading") {
 
     const STORAGE_KEY = "globalx-theme";
     const DARK_THEME_COLOR = "#05070B";
-    const LIGHT_THEME_COLOR = "#FAFAFA";
+    const LIGHT_THEME_COLOR = "#F5F5F7";
     let transitionTimer = null;
 
     function getStoredTheme() {
@@ -1323,5 +1367,600 @@ if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", initThemeToggle);
     } else {
         initThemeToggle();
+    }
+})();
+
+/**
+ * GlobalX Instant Navigation Prefetch Engine
+ * Uses Speculation Rules API (moderate eagerness) where supported,
+ * with a lightweight link[rel="prefetch"] hover/touch fallback for Safari/Firefox.
+ */
+(function () {
+    "use strict";
+
+    function initSpeculationRules() {
+        if (
+            typeof HTMLScriptElement !== "undefined" &&
+            typeof HTMLScriptElement.supports === "function" &&
+            HTMLScriptElement.supports("speculationrules")
+        ) {
+            if (document.querySelector('script[type="speculationrules"][data-gx-nav]')) {
+                return true;
+            }
+            const script = document.createElement("script");
+            script.type = "speculationrules";
+            script.setAttribute("data-gx-nav", "1");
+            script.textContent = JSON.stringify({
+                prefetch: [
+                    {
+                        where: {
+                            and: [
+                                { href_matches: "/*" },
+                                { not: { selector_matches: '[target="_blank"]' } },
+                                { not: { selector_matches: '[rel~="nofollow"]' } },
+                                { not: { selector_matches: ".no-prefetch" } }
+                            ]
+                        },
+                        eagerness: "moderate"
+                    }
+                ]
+            });
+            document.head.appendChild(script);
+            return true;
+        }
+        return false;
+    }
+
+    function initPrefetchFallback() {
+        const prefetched = new Set();
+        const MAX_PREFETCH = 20;
+        const currentUrl = window.location.href.split("#")[0];
+        let hoverTimer = null;
+
+        function canPrefetch(anchor) {
+            if (!anchor || anchor.tagName !== "A") return null;
+            const rawHref = anchor.getAttribute("href");
+            if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:") || rawHref.startsWith("javascript:")) {
+                return null;
+            }
+            if (anchor.target === "_blank" || anchor.hasAttribute("download") || anchor.classList.contains("no-prefetch")) {
+                return null;
+            }
+            let url;
+            try {
+                url = new URL(anchor.href, window.location.href);
+            } catch (e) {
+                return null;
+            }
+            if (url.origin !== window.location.origin) return null;
+            const cleanUrl = url.href.split("#")[0];
+            if (cleanUrl === currentUrl || prefetched.has(cleanUrl)) return null;
+            if (!/\.html$/i.test(url.pathname) && url.pathname !== "/") return null;
+            return cleanUrl;
+        }
+
+        function prefetchUrl(cleanUrl) {
+            if (!cleanUrl || prefetched.has(cleanUrl) || prefetched.size >= MAX_PREFETCH) return;
+            prefetched.add(cleanUrl);
+            const link = document.createElement("link");
+            link.rel = "prefetch";
+            link.as = "document";
+            link.href = cleanUrl;
+            document.head.appendChild(link);
+        }
+
+        document.addEventListener("mouseover", function (e) {
+            const anchor = e.target && e.target.closest ? e.target.closest("a") : null;
+            const cleanUrl = canPrefetch(anchor);
+            if (!cleanUrl) return;
+            clearTimeout(hoverTimer);
+            hoverTimer = setTimeout(function () {
+                prefetchUrl(cleanUrl);
+            }, 65);
+        }, { passive: true });
+
+        document.addEventListener("mouseout", function () {
+            clearTimeout(hoverTimer);
+        }, { passive: true });
+
+        document.addEventListener("focusin", function (e) {
+            const anchor = e.target && e.target.closest ? e.target.closest("a") : null;
+            const cleanUrl = canPrefetch(anchor);
+            if (cleanUrl) prefetchUrl(cleanUrl);
+        }, { passive: true });
+
+        document.addEventListener("touchstart", function (e) {
+            const anchor = e.target && e.target.closest ? e.target.closest("a") : null;
+            const cleanUrl = canPrefetch(anchor);
+            if (cleanUrl) prefetchUrl(cleanUrl);
+        }, { passive: true });
+    }
+
+    function initInstantPrefetch() {
+        const hasSpeculation = initSpeculationRules();
+        if (!hasSpeculation) {
+            initPrefetchFallback();
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initInstantPrefetch);
+    } else {
+        initInstantPrefetch();
+    }
+})();
+
+/**
+ * GlobalX Hero Ambient Video & Below-Video Overview Controller
+ * Syncs with the inline 0ms hero video bootstrap, aligns seamlessly under the header,
+ * supports direct click pause/resume, auto-mutes on scroll down / restores on scroll up,
+ * and glides smoothly between the cinema video and overview section.
+ */
+(function () {
+    "use strict";
+
+    function initHeroVideo() {
+        const video = document.getElementById("gxHeroVideo");
+        if (!video) return;
+
+        const cinemaHero = video.closest(".hero-wrapper");
+        const overviewSection = document.getElementById("gxHeroOverview");
+        const muteBtn = document.getElementById("gxHeroMuteBtn");
+        const scrollCue = document.getElementById("gxHeroScrollCue");
+        const prefersReduced =
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Adopt early inline bootstrap state if it already fell back to muted autoplay
+        const earlyPendingUnlock = Boolean(window.__gxHeroAudioPendingUnlock);
+        if (!earlyPendingUnlock) {
+            video.defaultMuted = false;
+            video.muted = false;
+        }
+
+        let userPaused = prefersReduced;
+        video.dataset.gxUserPaused = userPaused ? "1" : "0";
+        let wantsAudio = true;
+        let awaitingAudioUnlock = earlyPendingUnlock;
+        let justUnlockedAudio = false;
+        let autoMutedByScroll = false;
+        let isInViewport = true;
+        let isGliding = false;
+        let glidingDirection = 0; // 1 = to overview, -1 = to cinema, 0 = idle
+        let glideCooldownUntil = 0;
+        let glideRafId = 0;
+        let touchStartY = null;
+
+        function syncHeroTopOffset() {
+            if (!cinemaHero) return;
+            const nav = document.querySelector(".navbar");
+            if (!nav) return;
+            const h = Math.floor(nav.getBoundingClientRect().height);
+            if (h > 40) {
+                cinemaHero.style.setProperty("margin-top", h + "px", "important");
+            }
+        }
+
+        function syncMuteUI() {
+            if (!muteBtn) return;
+            const isMuted = Boolean(video.muted);
+            const icoMuted = muteBtn.querySelector(".gx-ico-muted");
+            const icoUnmuted = muteBtn.querySelector(".gx-ico-unmuted");
+            muteBtn.classList.toggle("is-unmuted", !isMuted);
+            if (icoMuted) {
+                if (isMuted) icoMuted.removeAttribute("hidden");
+                else icoMuted.setAttribute("hidden", "");
+            }
+            if (icoUnmuted) {
+                if (isMuted) icoUnmuted.setAttribute("hidden", "");
+                else icoUnmuted.removeAttribute("hidden");
+            }
+            muteBtn.setAttribute("aria-pressed", isMuted ? "false" : "true");
+            muteBtn.setAttribute("aria-label", isMuted ? "Unmute background video" : "Mute background video");
+            muteBtn.setAttribute("title", isMuted ? "Sound Off (Click to Unmute)" : "Sound On (Click to Mute)");
+        }
+
+        function attachGestureUnlock() {
+            awaitingAudioUnlock = true;
+            window.addEventListener("pointerdown", onFirstAudioGesture, { passive: true });
+            window.addEventListener("keydown", onFirstAudioGesture, { passive: true });
+        }
+
+        function detachGestureUnlock() {
+            awaitingAudioUnlock = false;
+            window.__gxHeroAudioPendingUnlock = false;
+            window.removeEventListener("pointerdown", onFirstAudioGesture, { passive: true });
+            window.removeEventListener("keydown", onFirstAudioGesture, { passive: true });
+        }
+
+        function onFirstAudioGesture(e) {
+            if (!awaitingAudioUnlock) return;
+            const target = e && e.target;
+            if (muteBtn && target && typeof muteBtn.contains === "function" && muteBtn.contains(target)) {
+                return;
+            }
+            if (scrollCue && target && typeof scrollCue.contains === "function" && scrollCue.contains(target)) {
+                detachGestureUnlock();
+                autoMutedByScroll = true;
+                return;
+            }
+            detachGestureUnlock();
+            if (!wantsAudio || userPaused || document.hidden || !isInViewport) return;
+            const targetY = getOverviewTargetY();
+            if (targetY > 0 && window.scrollY >= Math.max(80, Math.round(targetY * 0.45))) {
+                autoMutedByScroll = true;
+                return;
+            }
+            video.muted = false;
+            autoMutedByScroll = false;
+            justUnlockedAudio = true;
+            setTimeout(function () {
+                justUnlockedAudio = false;
+            }, 350);
+            const p = video.play();
+            if (p && typeof p.catch === "function") {
+                p.catch(function () {
+                    video.muted = true;
+                    syncMuteUI();
+                });
+            }
+            syncMuteUI();
+        }
+
+        function tryPlay() {
+            if (userPaused || !isInViewport || document.hidden) return;
+            const p = video.play();
+            if (p && typeof p.catch === "function") {
+                p.catch(function () {
+                    if (!video.muted) {
+                        video.muted = true;
+                        syncMuteUI();
+                        attachGestureUnlock();
+                        const mutedPlay = video.play();
+                        if (mutedPlay && typeof mutedPlay.catch === "function") {
+                            mutedPlay.catch(function () {});
+                        }
+                    }
+                });
+            }
+        }
+
+        function muteForScroll() {
+            if (!video.muted) {
+                autoMutedByScroll = true;
+                video.muted = true;
+                syncMuteUI();
+            } else if (wantsAudio && !autoMutedByScroll) {
+                autoMutedByScroll = true;
+            }
+        }
+
+        function unmuteIfWanted() {
+            if (!wantsAudio || userPaused || document.hidden) return;
+            if (!autoMutedByScroll && !video.muted) return;
+            autoMutedByScroll = false;
+            video.muted = false;
+            if (video.paused && isInViewport) {
+                const p = video.play();
+                if (p && typeof p.catch === "function") {
+                    p.catch(function () {
+                        video.muted = true;
+                        autoMutedByScroll = true;
+                        attachGestureUnlock();
+                        syncMuteUI();
+                    });
+                }
+            }
+            syncMuteUI();
+        }
+
+        function getOverviewTargetY() {
+            if (!overviewSection) return 0;
+            const nav = document.querySelector(".navbar");
+            const navHeight = nav ? Math.round(nav.getBoundingClientRect().height) : 60;
+            const rect = overviewSection.getBoundingClientRect();
+            return Math.max(0, Math.round(window.scrollY + rect.top - navHeight));
+        }
+
+        function easeInOutCubic(t) {
+            return t < 0.5
+                ? 4 * t * t * t
+                : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function glideToY(targetY, direction, onDone) {
+            if (glideRafId && typeof window.cancelAnimationFrame === "function") {
+                window.cancelAnimationFrame(glideRafId);
+                glideRafId = 0;
+            }
+
+            if (prefersReduced || typeof window.requestAnimationFrame !== "function") {
+                window.scrollTo({ top: targetY, behavior: "auto" });
+                isGliding = false;
+                glidingDirection = 0;
+                if (onDone) onDone();
+                return;
+            }
+
+            const startY = window.scrollY;
+            const delta = targetY - startY;
+            if (Math.abs(delta) < 2) {
+                isGliding = false;
+                glidingDirection = 0;
+                if (onDone) onDone();
+                return;
+            }
+
+            const rootEl = document.documentElement;
+            const prevScrollBehavior = rootEl ? rootEl.style.scrollBehavior : "";
+            if (rootEl) rootEl.style.scrollBehavior = "auto";
+
+            const duration = 760;
+            const startTime = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+            isGliding = true;
+            glidingDirection = direction;
+            glideCooldownUntil = Date.now() + duration + 220;
+
+            function step(now) {
+                const currentNow = typeof now === "number" ? now : Date.now();
+                const elapsed = currentNow - startTime;
+                const progress = Math.min(1, elapsed / duration);
+                const nextY = startY + delta * easeInOutCubic(progress);
+                window.scrollTo(0, nextY);
+
+                if (progress < 1) {
+                    glideRafId = window.requestAnimationFrame(step);
+                } else {
+                    window.scrollTo(0, targetY);
+                    if (rootEl) rootEl.style.scrollBehavior = prevScrollBehavior;
+                    glideRafId = 0;
+                    isGliding = false;
+                    glidingDirection = 0;
+                    if (onDone) onDone();
+                }
+            }
+
+            glideRafId = window.requestAnimationFrame(step);
+        }
+
+        function goToOverview() {
+            if (!overviewSection) return;
+            muteForScroll();
+            overviewSection.classList.add("gx-overview-visible");
+            glideToY(getOverviewTargetY(), 1);
+        }
+
+        function goToCinema() {
+            glideToY(0, -1, function () {
+                isInViewport = true;
+                tryPlay();
+                unmuteIfWanted();
+            });
+        }
+
+        function isBlockedTarget(target) {
+            if (!target || typeof target.closest !== "function") return false;
+            return Boolean(
+                target.closest(".gx-cookie-modal, .consultation-modal, .modal.show, .gx-lang-menu, .navbar-collapse.show")
+            );
+        }
+
+        function handleScrollDirection(direction, event) {
+            if (!overviewSection || isBlockedTarget(event && event.target)) return false;
+
+            const now = Date.now();
+            if (isGliding || now < glideCooldownUntil) {
+                if (event && event.cancelable) event.preventDefault();
+                return true;
+            }
+
+            const targetY = getOverviewTargetY();
+            if (targetY <= 0) return false;
+
+            const currentY = window.scrollY;
+            if (direction > 0 && currentY < targetY - 24) {
+                if (event && event.cancelable) event.preventDefault();
+                goToOverview();
+                return true;
+            }
+
+            if (direction < 0 && currentY > 12 && currentY <= targetY + 56) {
+                if (event && event.cancelable) event.preventDefault();
+                goToCinema();
+                return true;
+            }
+
+            return false;
+        }
+
+        syncHeroTopOffset();
+        window.addEventListener("resize", syncHeroTopOffset, { passive: true });
+
+        if (prefersReduced) {
+            video.removeAttribute("autoplay");
+            video.pause();
+        } else {
+            if (earlyPendingUnlock) {
+                attachGestureUnlock();
+            }
+            if (video.paused) {
+                tryPlay();
+            }
+        }
+
+        syncMuteUI();
+        video.addEventListener("volumechange", syncMuteUI);
+
+        // Keep video playing seamlessly if browser finishes buffering slightly after DOMContentLoaded
+        video.addEventListener("canplay", function () {
+            if (!userPaused && isInViewport && !document.hidden && video.paused) {
+                tryPlay();
+            }
+        });
+
+        if (cinemaHero) {
+            cinemaHero.addEventListener("click", function (e) {
+                const target = e && e.target;
+                if (muteBtn && target && typeof muteBtn.contains === "function" && muteBtn.contains(target)) {
+                    return;
+                }
+                if (scrollCue && target && typeof scrollCue.contains === "function" && scrollCue.contains(target)) {
+                    return;
+                }
+                if (justUnlockedAudio) {
+                    justUnlockedAudio = false;
+                    return;
+                }
+                if (video.paused) {
+                    userPaused = false;
+                    video.dataset.gxUserPaused = "0";
+                    tryPlay();
+                } else {
+                    userPaused = true;
+                    video.dataset.gxUserPaused = "1";
+                    video.pause();
+                }
+            });
+        }
+
+        if (scrollCue && overviewSection) {
+            scrollCue.addEventListener("click", goToOverview);
+        }
+
+        if (overviewSection) {
+            window.addEventListener(
+                "wheel",
+                function (e) {
+                    if (Math.abs(e.deltaY) < 4) return;
+                    handleScrollDirection(e.deltaY > 0 ? 1 : -1, e);
+                },
+                { passive: false }
+            );
+
+            window.addEventListener(
+                "touchstart",
+                function (e) {
+                    touchStartY = e.touches && e.touches[0] ? e.touches[0].clientY : null;
+                },
+                { passive: true }
+            );
+
+            window.addEventListener(
+                "touchmove",
+                function (e) {
+                    if (touchStartY === null) return;
+                    const curY = e.touches && e.touches[0] ? e.touches[0].clientY : touchStartY;
+                    const dy = touchStartY - curY;
+                    if (Math.abs(dy) < 14) return;
+                    if (handleScrollDirection(dy > 0 ? 1 : -1, e)) {
+                        touchStartY = null;
+                    }
+                },
+                { passive: false }
+            );
+
+            window.addEventListener("keydown", function (e) {
+                const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+                if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable)) {
+                    return;
+                }
+                if (e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) {
+                    handleScrollDirection(1, e);
+                } else if (e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey)) {
+                    handleScrollDirection(-1, e);
+                }
+            });
+
+            window.addEventListener(
+                "scroll",
+                function () {
+                    if (glidingDirection !== 0) return;
+                    const targetY = getOverviewTargetY();
+                    if (targetY <= 0) return;
+                    if (window.scrollY >= Math.max(80, Math.round(targetY * 0.45))) {
+                        muteForScroll();
+                    } else if (window.scrollY <= 36) {
+                        isInViewport = true;
+                        tryPlay();
+                        unmuteIfWanted();
+                    }
+                },
+                { passive: true }
+            );
+        }
+
+        if (muteBtn) {
+            muteBtn.addEventListener("click", function () {
+                detachGestureUnlock();
+                const nextMuted = !video.muted;
+                video.muted = nextMuted;
+                wantsAudio = !nextMuted;
+                autoMutedByScroll = false;
+                if (!nextMuted && video.paused) {
+                    userPaused = false;
+                    video.dataset.gxUserPaused = "0";
+                    tryPlay();
+                }
+                syncMuteUI();
+            });
+        }
+
+        if ("IntersectionObserver" in window && cinemaHero) {
+            const videoObserver = new IntersectionObserver(
+                function (entries) {
+                    const entry = entries[0];
+                    if (!entry) return;
+                    const ratio = typeof entry.intersectionRatio === "number" ? entry.intersectionRatio : (entry.isIntersecting ? 1 : 0);
+                    isInViewport = entry.isIntersecting && ratio >= 0.05;
+
+                    if (isInViewport && !userPaused) {
+                        tryPlay();
+                    } else if (!isInViewport && !video.paused) {
+                        video.pause();
+                    }
+
+                    if (glidingDirection === 1) return;
+                    if (!entry.isIntersecting || ratio < 0.35) {
+                        muteForScroll();
+                    } else if (ratio >= 0.45 && window.scrollY <= 48) {
+                        unmuteIfWanted();
+                    }
+                },
+                { threshold: [0.05, 0.35, 0.45] }
+            );
+            videoObserver.observe(cinemaHero);
+        }
+
+        if (overviewSection) {
+            if (prefersReduced || !("IntersectionObserver" in window)) {
+                overviewSection.classList.add("gx-overview-visible");
+            } else {
+                const overviewObserver = new IntersectionObserver(
+                    function (entries) {
+                        const entry = entries[0];
+                        if (entry && entry.isIntersecting) {
+                            overviewSection.classList.add("gx-overview-visible");
+                            overviewObserver.disconnect();
+                        }
+                    },
+                    { threshold: 0.08 }
+                );
+                overviewObserver.observe(overviewSection);
+            }
+        }
+
+        document.addEventListener("visibilitychange", function () {
+            if (document.hidden && !video.paused) {
+                video.pause();
+            } else if (!document.hidden && !userPaused && isInViewport) {
+                tryPlay();
+            }
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initHeroVideo);
+    } else {
+        initHeroVideo();
     }
 })();

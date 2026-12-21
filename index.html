@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="color-scheme" content="dark">
-    <script>try{var t=localStorage.getItem("globalx-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="light"?"#FAFAFA":"#05070B";}}catch(e){}</script>
+    <script>try { var t = localStorage.getItem("globalx-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); document.querySelector('meta[name="color-scheme"]').content = t; var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = t === "light" ? "#F5F5F7" : "#05070B"; } } catch (e) { }</script>
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>GLOBALX | Websites, Apps & AI Enabled Software Development</title>
@@ -17,6 +17,7 @@
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://globalxsoftware.vercel.app/">
+    <link rel="preload" as="video" href="video/intro-final.mp4" type="video/mp4">
 
     <!-- Geo Tags for Nandurbar Local SEO -->
     <meta name="geo.region" content="IN-MH">
@@ -79,7 +80,7 @@
     <link href="css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Premium Stylesheet -->
-    <link href="css/style.css?v=8.8" rel="stylesheet">
+    <link href="css/style.css?v=12.2" rel="stylesheet">
 
     <!-- =========================
          JSON-LD Schema Markup
@@ -238,23 +239,40 @@
                 </a>
 
                 <div class="d-flex align-items-center ms-auto d-lg-none">
-                    <button type="button" class="theme-toggle-btn me-3" aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
-                    <span class="theme-toggle-track">
-                        <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <div class="gx-lang-mount me-2" data-gx-lang-switcher="mobile"></div>
+                    <button type="button" class="theme-toggle-btn me-3" aria-label="Switch to light theme"
+                        aria-pressed="false" title="Toggle Light / Dark Theme">
+                        <span class="theme-toggle-track">
+                            <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                                </svg>
+                            </span>
+                            <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4.5" />
+                                    <path
+                                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                                </svg>
+                            </span>
+                            <span class="theme-toggle-thumb" aria-hidden="true">
+                                <svg class="thumb-svg-moon" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                                </svg>
+                                <svg class="thumb-svg-sun" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4.5" />
+                                    <path
+                                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                                </svg>
+                            </span>
                         </span>
-                        <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                        </span>
-                        <span class="theme-toggle-thumb" aria-hidden="true">
-                            <svg class="thumb-svg-moon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                            <svg class="thumb-svg-sun" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                        </span>
-                    </span>
-                </button>
-                <a href="contact.html" class="consultation-icon me-3">
-                        <i class="bi bi-headset"></i>
-                    </a>
+                    </button>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
                         <span class="fa fa-bars"></span>
@@ -444,58 +462,145 @@
                         </div>
 
                         <a href="contact.html" class="nav-item nav-link">CONTACT</a>
-                        <a href="learn.html" target="_blank" rel="noopener noreferrer" class="nav-item nav-link">LEARN</a>
                     </div>
                     <!-- Desktop -->
-                    <button type="button" class="theme-toggle-btn ms-3 d-none d-lg-inline-flex" aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
-                    <span class="theme-toggle-track">
-                        <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <div class="gx-lang-mount ms-3 d-none d-lg-inline-flex" data-gx-lang-switcher="desktop"></div>
+                    <button type="button" class="theme-toggle-btn ms-3 d-none d-lg-inline-flex"
+                        aria-label="Switch to light theme" aria-pressed="false" title="Toggle Light / Dark Theme">
+                        <span class="theme-toggle-track">
+                            <span class="theme-toggle-icon theme-toggle-icon-moon" aria-hidden="true">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                                </svg>
+                            </span>
+                            <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4.5" />
+                                    <path
+                                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                                </svg>
+                            </span>
+                            <span class="theme-toggle-thumb" aria-hidden="true">
+                                <svg class="thumb-svg-moon" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                                </svg>
+                                <svg class="thumb-svg-sun" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4.5" />
+                                    <path
+                                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                                </svg>
+                            </span>
                         </span>
-                        <span class="theme-toggle-icon theme-toggle-icon-sun" aria-hidden="true">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                        </span>
-                        <span class="theme-toggle-thumb" aria-hidden="true">
-                            <svg class="thumb-svg-moon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                            <svg class="thumb-svg-sun" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                        </span>
-                    </span>
-                </button>
-                <a href="contact.html" class="btn btn-gradient consultation-btn ms-3 d-none d-lg-inline-flex">
-                        <i class="bi bi-headset"></i>
-                        <span>Get Consultation</span>
-                    </a>
+                    </button>
 
                 </div>
             </div>
         </nav>
 
         <!-- Hero Section Start -->
-        <div class="hero-wrapper" style="border-bottom: none !important;">
+        <div class="hero-wrapper gx-cinema-hero" id="gxHeroCinema" style="border-bottom: none !important;">
+            <div class="gx-hero-video-wrap" aria-hidden="true">
+                <video class="gx-hero-video" id="gxHeroVideo" autoplay loop playsinline preload="auto"
+                    tabindex="-1">
+                    <source src="video/intro-final.mp4" type="video/mp4">
+                </video>
+                <div class="gx-hero-video-scrim"></div>
+            </div>
+
+            <button type="button" class="gx-hero-scroll-cue" id="gxHeroScrollCue"
+                aria-label="Scroll to overview section">
+                <span class="gx-scroll-cue-mouse" aria-hidden="true">
+                    <span class="gx-scroll-cue-wheel"></span>
+                </span>
+                <svg class="gx-scroll-cue-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+            </button>
+
+            <div class="gx-hero-media-controls" aria-label="Background video controls">
+                <button type="button" class="gx-hero-media-btn" id="gxHeroMuteBtn" aria-pressed="false"
+                    aria-label="Unmute background video" title="Sound Off (Click to Unmute)">
+                    <svg class="gx-ico-muted" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <line x1="23" y1="9" x2="17" y2="15" />
+                        <line x1="17" y1="9" x2="23" y2="15" />
+                    </svg>
+                    <svg class="gx-ico-unmuted" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true" hidden>
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <script>
+            (function () {
+                var v = document.getElementById("gxHeroVideo");
+                if (!v) return;
+                var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                if (rm) { v.pause(); return; }
+                var tries = 0;
+                function bootPlay() {
+                    if (v.dataset.gxUserPaused === "1") return;
+                    try {
+                        var p = v.play();
+                        if (p && typeof p.catch === "function") {
+                            p.catch(function () {
+                                if (!v.muted) {
+                                    v.muted = true;
+                                    window.__gxHeroAudioPendingUnlock = true;
+                                    var p2 = v.play();
+                                    if (p2 && typeof p2.catch === "function") { p2.catch(function () { }); }
+                                }
+                            });
+                        }
+                    } catch (err) { }
+                }
+                v.addEventListener("loadeddata", function () { if (v.paused && v.dataset.gxUserPaused !== "1") bootPlay(); }, { once: true });
+                v.addEventListener("canplay", function () { if (v.paused && v.dataset.gxUserPaused !== "1") bootPlay(); }, { once: true });
+                v.addEventListener("stalled", function () { if (v.paused && v.dataset.gxUserPaused !== "1" && tries < 2) { tries++; bootPlay(); } });
+                v.addEventListener("error", function () { if (tries < 2) { tries++; v.load(); bootPlay(); } });
+                bootPlay();
+            })();
+        </script>
+
+        <section class="hero-wrapper gx-hero-overview" id="gxHeroOverview" style="border-bottom: none !important;">
             <div class="container">
                 <div class="row align-items-center g-5">
                     <div class="col-lg-7 text-center text-lg-start">
-                        <div class="mb-3 wow slideInDown" data-wow-delay="0.1s"><span class="section-subtitle">SOFTWARE
-                                DEVELOPMENT</span></div>
-                        <h1 class="hero-title text-white mb-4 wow zoomIn" data-wow-delay="0.3s">
+                        <div class="mb-3 gx-hero-anim-badge"><span class="section-subtitle">SOFTWARE DEVELOPMENT</span>
+                        </div>
+                        <h1 class="hero-title text-white mb-4 gx-hero-anim-title">
                             Empowering Businesses Through <span class="hero-highlight-text">Innovative Software</span>
                             Solutions
                         </h1>
-                        <p class="hero-sub mb-4 wow zoomIn" data-wow-delay="0.5s">
-                            We build secure, scalable, and high-performance software —
-                            including custom business websites, web applications, e-commerce stores, Mobile Apps, SaaS
-                            tools, and
-                            enterprise database systems.
+                        <p class="hero-sub mb-4 gx-hero-anim-sub">
+                            We build secure, scalable, and high-performance software — including custom business
+                            websites, web applications, e-commerce stores, Mobile Apps, SaaS tools, and enterprise
+                            database systems.
                         </p>
-                        <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3 wow fadeInUp"
-                            data-wow-delay="0.7s">
+                        <div
+                            class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3 gx-hero-anim-cta">
                             <a href="portfolio.html" class="btn btn-gradient">Explore Products</a>
                             <a href="service.html" class="btn btn-outline-glow">View Services</a>
                         </div>
                     </div>
-                    <div class="col-lg-5 hero-visual-wrapper text-center text-lg-end wow zoomIn" data-wow-delay="0.5s">
+                    <div class="col-lg-5 hero-visual-wrapper text-center text-lg-end gx-hero-anim-terminal">
                         <!-- xAI-style Live Coding Terminal Card -->
-                        <div class="xai-terminal-window text-start mx-auto" id="xaiTerminal" style="max-width: 480px;">
+                        <div class="xai-terminal-window text-start mx-auto notranslate" id="xaiTerminal"
+                            style="max-width: 480px;">
                             <div class="xai-terminal-header">
                                 <div class="xai-dots">
                                     <span class="xai-dot dot-red"></span>
@@ -574,7 +679,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
         <!-- Hero Section End -->
     </div>
     <!-- Navbar End -->
@@ -1074,7 +1179,8 @@
                 <div class="glass-card testimonial-card">
                     <i class="fa fa-quote-left testimonial-quote-icon"></i>
                     <p class="testimonial-text">"GlobalX engineered our enterprise web platform with outstanding
-                        precision. Working from England with their team was seamless—fast turnaround and world-class
+                        precision. Working from England with their team was seamless—fast turnaround
+                        and world-class
                         technical execution."</p>
                     <div class="testimonial-profile">
                         <div>
@@ -1289,12 +1395,14 @@
                         <li><a href="privacy-policy.html">Privacy Policy</a></li>
                         <li><a href="terms-conditions.html">Term & Conditions</a></li>
                         <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="cookie-policy.html">Cookie Policy</a></li>
+                        <li><button type="button" class="gx-footer-cookie-btn" data-gx-cookie-open>Cookie
+                                Settings</button></li>
                     </ul>
                 </div>
                 <div class="col-lg-2 col-md-6">
                     <h5 class="text-white mb-4">Resources</h5>
                     <ul class="footer-links">
-                        <li><a href="learn.html" target="_blank" rel="noopener noreferrer">GlobalX Learn</a></li>
                         <li><a href="portfolio.html">Products</a></li>
                         <li><a href="student-projects.html">Student Projects</a></li>
                         <li><a href="pricing.html">Pricing Plans</a></li>
@@ -1365,6 +1473,7 @@
                 </div>
             </div>
         </div>
+        </div>
     </footer>
     <!-- Footer End -->
 
@@ -1419,8 +1528,10 @@
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
 
     <!-- Custom Javascript -->
-    <script src="js/main.js?v=8.7"></script>
-    <script src="js/live-coding.js"></script>
+    <script src="js/live-coding.js?v=1.1"></script>
+    <script src="js/main.js?v=9.6"></script>
+    <script src="js/i18n.js?v=1.4"></script>
+    <script src="js/cookie-consent.js?v=1.0"></script>
 
 
 
