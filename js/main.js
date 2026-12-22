@@ -1492,9 +1492,9 @@ if (document.readyState === "loading") {
 
 /**
  * GlobalX Hero Ambient Video & Below-Video Overview Controller
- * Coordinates cleanly with the inline parse-time play bootstrap without audio races,
- * supports direct click pause/resume, mutes smoothly when scrolling down (restoring
- * on scroll back up when audio was enabled), and triggers cookie banner after hero scroll.
+ * Uses native muted autoplay for instant 60fps mobile & desktop playback with zero
+ * audio-flip race, keeps touch scrolling 100% passive, supports click pause/play,
+ * syncs mute/unmute across scroll when enabled, and reveals cookie banner after scroll.
  */
 (function () {
     "use strict";
@@ -1511,26 +1511,18 @@ if (document.readyState === "loading") {
             typeof window.matchMedia === "function" &&
             window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        const bootState = window.__gxHeroPlayState;
+        // Always boot muted for instant mobile + desktop hardware autoplay with zero audio flip
+        video.defaultMuted = true;
+        video.muted = true;
+
         let userPaused = prefersReduced;
-        video.dataset.gxUserPaused = userPaused ? "1" : "0";
-
-        let wantsAudio = bootState === "unmuted" || bootState === undefined;
-        if (bootState === "fallback-muted" || bootState === "muted") {
-            wantsAudio = false;
-        }
-        if (bootState === undefined) {
-            video.defaultMuted = false;
-            video.muted = false;
-        }
-
+        let wantsAudio = false;
         let autoMutedByScroll = false;
         let isInViewport = true;
         let isGliding = false;
         let glidingDirection = 0; // 1 = to overview, -1 = to cinema, 0 = idle
         let glideCooldownUntil = 0;
         let glideRafId = 0;
-        let touchStartY = null;
 
         function syncHeroTopOffset() {
             if (!cinemaHero) return;
@@ -1565,18 +1557,7 @@ if (document.readyState === "loading") {
             if (userPaused || !isInViewport || document.hidden) return;
             const p = video.play();
             if (p && typeof p.catch === "function") {
-                p.catch(function () {
-                    if (!video.muted) {
-                        video.muted = true;
-                        wantsAudio = false;
-                        autoMutedByScroll = false;
-                        syncMuteUI();
-                        const mutedPlay = video.play();
-                        if (mutedPlay && typeof mutedPlay.catch === "function") {
-                            mutedPlay.catch(function () {});
-                        }
-                    }
-                });
+                p.catch(function () {});
             }
         }
 
@@ -1609,7 +1590,7 @@ if (document.readyState === "loading") {
         function getOverviewTargetY() {
             if (!overviewSection) return 0;
             const nav = document.querySelector(".navbar");
-            const navHeight = nav ? Math.round(nav.getBoundingClientRect().height) : 60;
+            const navHeight = nav ? Math.round(nav.getBoundingClientRect().height) : 58;
             const rect = overviewSection.getBoundingClientRect();
             return Math.max(0, Math.round(window.scrollY + rect.top - navHeight));
         }
@@ -1734,23 +1715,21 @@ if (document.readyState === "loading") {
         if (prefersReduced) {
             video.removeAttribute("autoplay");
             video.pause();
-            wantsAudio = false;
-        } else if (bootState === undefined && video.paused) {
+        } else if (video.paused) {
             tryPlay();
         }
 
         syncMuteUI();
-        video.addEventListener("volumechange", function () {
-            if (window.__gxHeroPlayState === "fallback-muted" || window.__gxHeroPlayState === "muted") {
-                if (!autoMutedByScroll && video.muted) {
-                    wantsAudio = false;
-                }
+        video.addEventListener("volumechange", syncMuteUI);
+
+        video.addEventListener("loadeddata", function () {
+            if (!userPaused && isInViewport && !document.hidden && video.paused) {
+                tryPlay();
             }
-            syncMuteUI();
         });
 
         video.addEventListener("canplay", function () {
-            if (!userPaused && isInViewport && !document.hidden && video.paused && bootState !== "pending") {
+            if (!userPaused && isInViewport && !document.hidden && video.paused) {
                 tryPlay();
             }
         });
@@ -1766,11 +1745,9 @@ if (document.readyState === "loading") {
                 }
                 if (video.paused) {
                     userPaused = false;
-                    video.dataset.gxUserPaused = "0";
                     tryPlay();
                 } else {
                     userPaused = true;
-                    video.dataset.gxUserPaused = "1";
                     video.pause();
                 }
             });
@@ -1781,38 +1758,19 @@ if (document.readyState === "loading") {
         }
 
         if (overviewSection) {
+            // Desktop mouse wheel gliding (never hijack mobile touchmove so mobile stays 60fps native)
             window.addEventListener(
                 "wheel",
                 function (e) {
+                    if (window.innerWidth < 992) return;
                     if (Math.abs(e.deltaY) < 4) return;
                     handleScrollDirection(e.deltaY > 0 ? 1 : -1, e);
                 },
                 { passive: false }
             );
 
-            window.addEventListener(
-                "touchstart",
-                function (e) {
-                    touchStartY = e.touches && e.touches[0] ? e.touches[0].clientY : null;
-                },
-                { passive: true }
-            );
-
-            window.addEventListener(
-                "touchmove",
-                function (e) {
-                    if (touchStartY === null) return;
-                    const curY = e.touches && e.touches[0] ? e.touches[0].clientY : touchStartY;
-                    const dy = touchStartY - curY;
-                    if (Math.abs(dy) < 14) return;
-                    if (handleScrollDirection(dy > 0 ? 1 : -1, e)) {
-                        touchStartY = null;
-                    }
-                },
-                { passive: false }
-            );
-
             window.addEventListener("keydown", function (e) {
+                if (window.innerWidth < 992) return;
                 const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
                 if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable)) {
                     return;
@@ -1830,7 +1788,7 @@ if (document.readyState === "loading") {
                     if (glidingDirection !== 0 || isGliding) return;
                     const targetY = getOverviewTargetY();
                     if (targetY <= 0) return;
-                    if (window.scrollY >= Math.max(80, Math.round(targetY * 0.45))) {
+                    if (window.scrollY >= Math.max(60, Math.round(targetY * 0.45))) {
                         muteForScroll();
                     } else if (window.scrollY <= 36) {
                         isInViewport = true;
@@ -1850,7 +1808,6 @@ if (document.readyState === "loading") {
                 autoMutedByScroll = false;
                 if (!nextMuted && video.paused) {
                     userPaused = false;
-                    video.dataset.gxUserPaused = "0";
                     tryPlay();
                 }
                 syncMuteUI();

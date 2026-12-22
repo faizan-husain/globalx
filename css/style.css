@@ -7478,6 +7478,7 @@ html[data-theme="light"] .gx-cookie-modal-foot {
     box-shadow: none !important;
     position: relative !important;
     overflow: hidden !important;
+    touch-action: pan-y;
     cursor: pointer;
 }
 
@@ -7487,15 +7488,15 @@ html[data-theme="light"] .hero-wrapper.gx-cinema-hero {
 
 .gx-hero-video-wrap {
     position: absolute;
-    inset: -1px;
+    inset: 0;
     z-index: 1;
     pointer-events: none;
     overflow: hidden;
 }
 
 .gx-cinema-hero .gx-hero-video {
-    width: calc(100% + 2px);
-    height: calc(100% + 2px);
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     object-position: center center;
     border: none;
