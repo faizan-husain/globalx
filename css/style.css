@@ -8426,6 +8426,18 @@ html[dir="rtl"] .submenu-chevron {
     }
 }
 
+/* Keep OwlCarousel stage geometry LTR while translating card text cleanly in RTL */
+html[dir="rtl"] .owl-carousel,
+html[dir="rtl"] .owl-carousel .owl-stage-outer,
+html[dir="rtl"] .owl-carousel .owl-stage {
+    direction: ltr !important;
+}
+
+html[dir="rtl"] .owl-carousel .testimonial-card,
+html[dir="rtl"] .owl-carousel .client-logo-item {
+    direction: rtl;
+}
+
 /* Preserve Cursive Ligatures in Arabic & Urdu (Zero Broken Letter-Spacing) */
 html[dir="rtl"] h1,
 html[dir="rtl"] h2,
