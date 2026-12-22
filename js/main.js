@@ -1494,10 +1494,10 @@ if (document.readyState === "loading") {
 
 /**
  * GlobalX Hero Ambient Video & Below-Video Overview Controller
- * Single-mount muted H.264/VP9 playback governed by IntersectionObserver and Page Visibility,
- * with audio toggle button (desktop top-right / mobile compact bottom-right) + scroll mute/unmute,
- * automatic poster fallback on Save-Data / 2G-3G / reduced-motion / low-memory/CPU or >2s stalls,
- * smooth desktop scroll gliding, and deferred cookie banner reveal.
+ * Single-mount H.264/VP9 playback governed by IntersectionObserver and Page Visibility,
+ * persists user mute/unmute choice in a first-party cookie (gx_hero_audio),
+ * handles scroll mute/unmute transitions smoothly, and provides automatic poster fallback
+ * on Save-Data / 2G-3G / reduced-motion / low-memory/CPU or >2s playback stalls.
  */
 (function () {
     "use strict";
@@ -1507,6 +1507,10 @@ if (document.readyState === "loading") {
         if (!video || video.dataset.gxMounted === "1") return;
         video.dataset.gxMounted = "1";
 
+        const AUDIO_COOKIE_NAME = "gx_hero_audio";
+        const AUDIO_STORAGE_KEY = "globalx-hero-audio";
+        const AUDIO_COOKIE_MAX_AGE = 60 * 60 * 24 * 180; // 180 days
+
         const cinemaHero = video.closest(".hero-wrapper");
         const overviewSection = document.getElementById("gxHeroOverview");
         const muteBtn = document.getElementById("gxHeroMuteBtn");
@@ -1515,11 +1519,55 @@ if (document.readyState === "loading") {
             typeof window.matchMedia === "function" &&
             window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+        function readCookie(name) {
+            try {
+                const raw = document.cookie || "";
+                const parts = raw.split(";");
+                for (let i = 0; i < parts.length; i++) {
+                    const part = parts[i].trim();
+                    if (part.indexOf(name + "=") === 0) {
+                        return decodeURIComponent(part.slice(name.length + 1));
+                    }
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function readSavedAudioPref() {
+            const c = readCookie(AUDIO_COOKIE_NAME);
+            if (c === "unmuted" || c === "muted") return c;
+            try {
+                const ls = localStorage.getItem(AUDIO_STORAGE_KEY);
+                if (ls === "unmuted" || ls === "muted") return ls;
+            } catch (e) {}
+            return null;
+        }
+
+        function saveAudioPref(val) {
+            try {
+                const secure = window.location && window.location.protocol === "https:" ? "; Secure" : "";
+                document.cookie =
+                    AUDIO_COOKIE_NAME +
+                    "=" +
+                    encodeURIComponent(val) +
+                    "; path=/; max-age=" +
+                    AUDIO_COOKIE_MAX_AGE +
+                    "; SameSite=Lax" +
+                    secure;
+            } catch (e) {}
+            try {
+                localStorage.setItem(AUDIO_STORAGE_KEY, val);
+            } catch (e) {}
+        }
+
+        // Start muted for guaranteed instant hardware autoplay without blocking
         video.defaultMuted = true;
         video.muted = true;
 
+        const savedPref = readSavedAudioPref();
         let userPaused = prefersReduced;
-        let wantsAudio = false;
+        let wantsAudio = savedPref === "unmuted";
+        let awaitingSavedAudioUnlock = false;
         let autoMutedByScroll = false;
         let isInViewport = false;
         let posterFallbackActive = false;
@@ -1563,6 +1611,77 @@ if (document.readyState === "loading") {
             muteBtn.setAttribute("title", isMuted ? "Sound Off (Click to Unmute)" : "Sound On (Click to Mute)");
         }
 
+        function detachSavedAudioUnlock() {
+            awaitingSavedAudioUnlock = false;
+            window.removeEventListener("pointerdown", onSavedAudioUnlockGesture, { passive: true });
+            window.removeEventListener("keydown", onSavedAudioUnlockGesture, { passive: true });
+        }
+
+        function attachSavedAudioUnlock() {
+            if (awaitingSavedAudioUnlock || !wantsAudio) return;
+            awaitingSavedAudioUnlock = true;
+            window.addEventListener("pointerdown", onSavedAudioUnlockGesture, { passive: true });
+            window.addEventListener("keydown", onSavedAudioUnlockGesture, { passive: true });
+        }
+
+        function onSavedAudioUnlockGesture(e) {
+            if (!awaitingSavedAudioUnlock) return;
+            const target = e && e.target;
+            if (muteBtn && target && typeof muteBtn.contains === "function" && muteBtn.contains(target)) {
+                return;
+            }
+            if (scrollCue && target && typeof scrollCue.contains === "function" && scrollCue.contains(target)) {
+                detachSavedAudioUnlock();
+                autoMutedByScroll = true;
+                return;
+            }
+            detachSavedAudioUnlock();
+            if (!wantsAudio || posterFallbackActive || userPaused || document.hidden || !isInViewport) return;
+            if (window.scrollY > 36) {
+                autoMutedByScroll = true;
+                return;
+            }
+            video.muted = false;
+            autoMutedByScroll = false;
+            const p = video.play();
+            if (p && typeof p.catch === "function") {
+                p.catch(function () {
+                    video.muted = true;
+                    syncMuteUI();
+                });
+            }
+            syncMuteUI();
+        }
+
+        function applySavedAudioPreference() {
+            if (!wantsAudio || posterFallbackActive || userPaused || document.hidden || !isInViewport) return;
+            if (window.scrollY > 36) {
+                autoMutedByScroll = true;
+                return;
+            }
+            video.muted = false;
+            const p = video.play();
+            if (p && typeof p.then === "function") {
+                p.then(function () {
+                    // Chrome can auto-pause a playing muted video on unmute if activation is missing
+                    if (video.paused && !userPaused) {
+                        video.muted = true;
+                        attachSavedAudioUnlock();
+                        const mp = video.play();
+                        if (mp && typeof mp.catch === "function") mp.catch(function () {});
+                    }
+                    syncMuteUI();
+                }).catch(function () {
+                    video.muted = true;
+                    attachSavedAudioUnlock();
+                    const mp = video.play();
+                    if (mp && typeof mp.catch === "function") mp.catch(function () {});
+                    syncMuteUI();
+                });
+            }
+            syncMuteUI();
+        }
+
         function clearStallTimer() {
             if (stallTimer) {
                 clearTimeout(stallTimer);
@@ -1574,6 +1693,7 @@ if (document.readyState === "loading") {
             if (posterFallbackActive) return;
             posterFallbackActive = true;
             clearStallTimer();
+            detachSavedAudioUnlock();
             userPaused = true;
             try {
                 video.pause();
@@ -1607,8 +1727,12 @@ if (document.readyState === "loading") {
         function tryPlay() {
             if (posterFallbackActive || userPaused || !isInViewport || document.hidden) return;
             const p = video.play();
-            if (p && typeof p.catch === "function") {
-                p.catch(function () {});
+            if (p && typeof p.then === "function") {
+                p.then(function () {
+                    if (wantsAudio && video.muted && !autoMutedByScroll && window.scrollY <= 36) {
+                        applySavedAudioPreference();
+                    }
+                }).catch(function () {});
             }
         }
 
@@ -1617,6 +1741,8 @@ if (document.readyState === "loading") {
                 autoMutedByScroll = true;
                 video.muted = true;
                 syncMuteUI();
+            } else if (wantsAudio && !autoMutedByScroll) {
+                autoMutedByScroll = true;
             }
         }
 
@@ -1629,8 +1755,8 @@ if (document.readyState === "loading") {
                 if (p && typeof p.catch === "function") {
                     p.catch(function () {
                         video.muted = true;
-                        wantsAudio = false;
-                        autoMutedByScroll = false;
+                        autoMutedByScroll = true;
+                        attachSavedAudioUnlock();
                         syncMuteUI();
                     });
                 }
@@ -1815,10 +1941,12 @@ if (document.readyState === "loading") {
         if (muteBtn) {
             muteBtn.addEventListener("click", function () {
                 if (posterFallbackActive) return;
+                detachSavedAudioUnlock();
                 const nextMuted = !video.muted;
                 video.muted = nextMuted;
                 wantsAudio = !nextMuted;
                 autoMutedByScroll = false;
+                saveAudioPref(nextMuted ? "muted" : "unmuted");
                 if (!nextMuted && video.paused) {
                     userPaused = false;
                     tryPlay();
