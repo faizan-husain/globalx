@@ -16,13 +16,15 @@
         const currentYear = new Date().getFullYear();
         $('.current-year, [data-dynamic-year]').text(currentYear);
 
-        $('*').filter(function () {
-            return $(this).children().length === 0 && /Effective:\s*\d{4}/i.test($(this).text());
-        }).each(function () {
-            $(this).text($(this).text().replace(/Effective:\s*\d{4}/i, 'Effective: ' + currentYear));
-        });
+        const bodyText = document.body ? document.body.textContent : '';
+        if (bodyText && /Effective:\s*\d{4}/i.test(bodyText)) {
+            $('p, span, li, div.small').filter(function () {
+                return $(this).children().length === 0 && /Effective:\s*\d{4}/i.test($(this).text());
+            }).each(function () {
+                $(this).text($(this).text().replace(/Effective:\s*\d{4}/i, 'Effective: ' + currentYear));
+            });
+        }
     };
-    updateDynamicYear();
     $(document).ready(updateDynamicYear);
 
     // 2. Initiate WOW.js for animations (disabled on mobile devices to prevent off-screen transform viewport zooming)

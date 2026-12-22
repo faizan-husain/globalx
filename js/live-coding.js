@@ -173,6 +173,7 @@
     let currentActionIndex = 0;
     let timerId = null;
     let isPaused = false;
+    let isOffscreen = true;
 
     function initDOM() {
         dom.card = document.getElementById('xaiTerminal');
@@ -259,9 +260,8 @@
     }
 
     function runNextAction() {
-        if (isPaused) {
-            // Check again in 300ms if paused
-            timerId = setTimeout(runNextAction, 300);
+        if (isPaused || isOffscreen) {
+            timerId = null;
             return;
         }
 
@@ -327,6 +327,9 @@
 
         dom.card.addEventListener('mouseleave', () => {
             isPaused = false;
+            if (!isOffscreen && !timerId) {
+                scheduleNext(300);
+            }
         });
     }
 
@@ -336,8 +339,23 @@
         setupHoverPause();
         renderInitialState();
 
-        // Start autonomous live coding after a brief initial delay
-        scheduleNext(1000);
+        if ('IntersectionObserver' in window && dom.card) {
+            const obs = new IntersectionObserver((entries) => {
+                const entry = entries[0];
+                const visible = Boolean(entry && entry.isIntersecting);
+                isOffscreen = !visible;
+                if (visible && !isPaused && !timerId) {
+                    scheduleNext(450);
+                } else if (!visible && timerId) {
+                    clearTimeout(timerId);
+                    timerId = null;
+                }
+            }, { threshold: 0.05 });
+            obs.observe(dom.card);
+        } else {
+            isOffscreen = false;
+            scheduleNext(1000);
+        }
     }
 
     if (document.readyState === 'loading') {
