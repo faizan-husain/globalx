@@ -17,7 +17,6 @@
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://globalxsoftware.vercel.app/">
-    <link rel="preload" as="video" href="video/intro-final.mp4" type="video/mp4">
 
     <!-- Geo Tags for Nandurbar Local SEO -->
     <meta name="geo.region" content="IN-MH">
@@ -80,7 +79,7 @@
     <link href="css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Premium Stylesheet -->
-    <link href="css/style.css?v=12.2" rel="stylesheet">
+    <link href="css/style.css?v=12.3" rel="stylesheet">
 
     <!-- =========================
          JSON-LD Schema Markup
@@ -551,28 +550,26 @@
                 if (!v) return;
                 var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
                 if (rm) { v.pause(); return; }
-                var tries = 0;
-                function bootPlay() {
-                    if (v.dataset.gxUserPaused === "1") return;
-                    try {
-                        var p = v.play();
-                        if (p && typeof p.catch === "function") {
-                            p.catch(function () {
-                                if (!v.muted) {
-                                    v.muted = true;
-                                    window.__gxHeroAudioPendingUnlock = true;
-                                    var p2 = v.play();
-                                    if (p2 && typeof p2.catch === "function") { p2.catch(function () { }); }
-                                }
-                            });
-                        }
-                    } catch (err) { }
-                }
-                v.addEventListener("loadeddata", function () { if (v.paused && v.dataset.gxUserPaused !== "1") bootPlay(); }, { once: true });
-                v.addEventListener("canplay", function () { if (v.paused && v.dataset.gxUserPaused !== "1") bootPlay(); }, { once: true });
-                v.addEventListener("stalled", function () { if (v.paused && v.dataset.gxUserPaused !== "1" && tries < 2) { tries++; bootPlay(); } });
-                v.addEventListener("error", function () { if (tries < 2) { tries++; v.load(); bootPlay(); } });
-                bootPlay();
+                window.__gxHeroPlayState = "pending";
+                try {
+                    var p = v.play();
+                    if (p && typeof p.then === "function") {
+                        p.then(function () {
+                            window.__gxHeroPlayState = v.muted ? "muted" : "unmuted";
+                            v.dispatchEvent(new Event("volumechange"));
+                        }).catch(function () {
+                            if (!v.muted) {
+                                v.muted = true;
+                                window.__gxHeroPlayState = "fallback-muted";
+                                v.dispatchEvent(new Event("volumechange"));
+                                var p2 = v.play();
+                                if (p2 && typeof p2.catch === "function") { p2.catch(function () { }); }
+                            } else {
+                                window.__gxHeroPlayState = "muted";
+                            }
+                        });
+                    }
+                } catch (err) { }
             })();
         </script>
 
@@ -1531,7 +1528,7 @@
     <script src="js/live-coding.js?v=1.1"></script>
     <script src="js/main.js?v=9.6"></script>
     <script src="js/i18n.js?v=1.4"></script>
-    <script src="js/cookie-consent.js?v=1.0"></script>
+    <script src="js/cookie-consent.js?v=1.1"></script>
 
 
 

@@ -515,12 +515,36 @@
     }
   }
 
+  function scheduleBannerOnScroll() {
+    let shown = false;
+    function revealBanner() {
+      if (shown || currentState) return;
+      shown = true;
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("gx:hero-engaged", revealBanner);
+      showBanner();
+    }
+    function onScroll() {
+      if ((window.scrollY || window.pageYOffset || 0) > 24) {
+        revealBanner();
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("gx:hero-engaged", revealBanner);
+  }
+
   function init() {
     enforceScriptPermissions();
 
     if (!currentState) {
-      // Do not auto-enable optional categories; show consent banner cleanly
-      showBanner();
+      const hasCinemaHero = Boolean(document.getElementById("gxHeroCinema"));
+      const y = window.scrollY || window.pageYOffset || 0;
+      if (hasCinemaHero && y <= 24) {
+        scheduleBannerOnScroll();
+      } else {
+        // Do not auto-enable optional categories; show consent banner cleanly
+        showBanner();
+      }
     }
 
     document.addEventListener("click", (e) => {

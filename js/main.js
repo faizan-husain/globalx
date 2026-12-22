@@ -1492,9 +1492,9 @@ if (document.readyState === "loading") {
 
 /**
  * GlobalX Hero Ambient Video & Below-Video Overview Controller
- * Syncs with the inline 0ms hero video bootstrap, aligns seamlessly under the header,
- * supports direct click pause/resume, auto-mutes on scroll down / restores on scroll up,
- * and glides smoothly between the cinema video and overview section.
+ * Coordinates cleanly with the inline parse-time play bootstrap without audio races,
+ * supports direct click pause/resume, mutes smoothly when scrolling down (restoring
+ * on scroll back up when audio was enabled), and triggers cookie banner after hero scroll.
  */
 (function () {
     "use strict";
@@ -1511,18 +1511,19 @@ if (document.readyState === "loading") {
             typeof window.matchMedia === "function" &&
             window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        // Adopt early inline bootstrap state if it already fell back to muted autoplay
-        const earlyPendingUnlock = Boolean(window.__gxHeroAudioPendingUnlock);
-        if (!earlyPendingUnlock) {
+        const bootState = window.__gxHeroPlayState;
+        let userPaused = prefersReduced;
+        video.dataset.gxUserPaused = userPaused ? "1" : "0";
+
+        let wantsAudio = bootState === "unmuted" || bootState === undefined;
+        if (bootState === "fallback-muted" || bootState === "muted") {
+            wantsAudio = false;
+        }
+        if (bootState === undefined) {
             video.defaultMuted = false;
             video.muted = false;
         }
 
-        let userPaused = prefersReduced;
-        video.dataset.gxUserPaused = userPaused ? "1" : "0";
-        let wantsAudio = true;
-        let awaitingAudioUnlock = earlyPendingUnlock;
-        let justUnlockedAudio = false;
         let autoMutedByScroll = false;
         let isInViewport = true;
         let isGliding = false;
@@ -1560,53 +1561,6 @@ if (document.readyState === "loading") {
             muteBtn.setAttribute("title", isMuted ? "Sound Off (Click to Unmute)" : "Sound On (Click to Mute)");
         }
 
-        function attachGestureUnlock() {
-            awaitingAudioUnlock = true;
-            window.addEventListener("pointerdown", onFirstAudioGesture, { passive: true });
-            window.addEventListener("keydown", onFirstAudioGesture, { passive: true });
-        }
-
-        function detachGestureUnlock() {
-            awaitingAudioUnlock = false;
-            window.__gxHeroAudioPendingUnlock = false;
-            window.removeEventListener("pointerdown", onFirstAudioGesture, { passive: true });
-            window.removeEventListener("keydown", onFirstAudioGesture, { passive: true });
-        }
-
-        function onFirstAudioGesture(e) {
-            if (!awaitingAudioUnlock) return;
-            const target = e && e.target;
-            if (muteBtn && target && typeof muteBtn.contains === "function" && muteBtn.contains(target)) {
-                return;
-            }
-            if (scrollCue && target && typeof scrollCue.contains === "function" && scrollCue.contains(target)) {
-                detachGestureUnlock();
-                autoMutedByScroll = true;
-                return;
-            }
-            detachGestureUnlock();
-            if (!wantsAudio || userPaused || document.hidden || !isInViewport) return;
-            const targetY = getOverviewTargetY();
-            if (targetY > 0 && window.scrollY >= Math.max(80, Math.round(targetY * 0.45))) {
-                autoMutedByScroll = true;
-                return;
-            }
-            video.muted = false;
-            autoMutedByScroll = false;
-            justUnlockedAudio = true;
-            setTimeout(function () {
-                justUnlockedAudio = false;
-            }, 350);
-            const p = video.play();
-            if (p && typeof p.catch === "function") {
-                p.catch(function () {
-                    video.muted = true;
-                    syncMuteUI();
-                });
-            }
-            syncMuteUI();
-        }
-
         function tryPlay() {
             if (userPaused || !isInViewport || document.hidden) return;
             const p = video.play();
@@ -1614,8 +1568,9 @@ if (document.readyState === "loading") {
                 p.catch(function () {
                     if (!video.muted) {
                         video.muted = true;
+                        wantsAudio = false;
+                        autoMutedByScroll = false;
                         syncMuteUI();
-                        attachGestureUnlock();
                         const mutedPlay = video.play();
                         if (mutedPlay && typeof mutedPlay.catch === "function") {
                             mutedPlay.catch(function () {});
@@ -1630,14 +1585,11 @@ if (document.readyState === "loading") {
                 autoMutedByScroll = true;
                 video.muted = true;
                 syncMuteUI();
-            } else if (wantsAudio && !autoMutedByScroll) {
-                autoMutedByScroll = true;
             }
         }
 
         function unmuteIfWanted() {
-            if (!wantsAudio || userPaused || document.hidden) return;
-            if (!autoMutedByScroll && !video.muted) return;
+            if (!wantsAudio || !autoMutedByScroll || userPaused || document.hidden || isGliding) return;
             autoMutedByScroll = false;
             video.muted = false;
             if (video.paused && isInViewport) {
@@ -1645,8 +1597,8 @@ if (document.readyState === "loading") {
                 if (p && typeof p.catch === "function") {
                     p.catch(function () {
                         video.muted = true;
-                        autoMutedByScroll = true;
-                        attachGestureUnlock();
+                        wantsAudio = false;
+                        autoMutedByScroll = false;
                         syncMuteUI();
                     });
                 }
@@ -1727,6 +1679,9 @@ if (document.readyState === "loading") {
             if (!overviewSection) return;
             muteForScroll();
             overviewSection.classList.add("gx-overview-visible");
+            try {
+                window.dispatchEvent(new CustomEvent("gx:hero-engaged"));
+            } catch (e) {}
             glideToY(getOverviewTargetY(), 1);
         }
 
@@ -1779,21 +1734,23 @@ if (document.readyState === "loading") {
         if (prefersReduced) {
             video.removeAttribute("autoplay");
             video.pause();
-        } else {
-            if (earlyPendingUnlock) {
-                attachGestureUnlock();
-            }
-            if (video.paused) {
-                tryPlay();
-            }
+            wantsAudio = false;
+        } else if (bootState === undefined && video.paused) {
+            tryPlay();
         }
 
         syncMuteUI();
-        video.addEventListener("volumechange", syncMuteUI);
+        video.addEventListener("volumechange", function () {
+            if (window.__gxHeroPlayState === "fallback-muted" || window.__gxHeroPlayState === "muted") {
+                if (!autoMutedByScroll && video.muted) {
+                    wantsAudio = false;
+                }
+            }
+            syncMuteUI();
+        });
 
-        // Keep video playing seamlessly if browser finishes buffering slightly after DOMContentLoaded
         video.addEventListener("canplay", function () {
-            if (!userPaused && isInViewport && !document.hidden && video.paused) {
+            if (!userPaused && isInViewport && !document.hidden && video.paused && bootState !== "pending") {
                 tryPlay();
             }
         });
@@ -1805,10 +1762,6 @@ if (document.readyState === "loading") {
                     return;
                 }
                 if (scrollCue && target && typeof scrollCue.contains === "function" && scrollCue.contains(target)) {
-                    return;
-                }
-                if (justUnlockedAudio) {
-                    justUnlockedAudio = false;
                     return;
                 }
                 if (video.paused) {
@@ -1874,7 +1827,7 @@ if (document.readyState === "loading") {
             window.addEventListener(
                 "scroll",
                 function () {
-                    if (glidingDirection !== 0) return;
+                    if (glidingDirection !== 0 || isGliding) return;
                     const targetY = getOverviewTargetY();
                     if (targetY <= 0) return;
                     if (window.scrollY >= Math.max(80, Math.round(targetY * 0.45))) {
@@ -1891,7 +1844,6 @@ if (document.readyState === "loading") {
 
         if (muteBtn) {
             muteBtn.addEventListener("click", function () {
-                detachGestureUnlock();
                 const nextMuted = !video.muted;
                 video.muted = nextMuted;
                 wantsAudio = !nextMuted;
@@ -1919,14 +1871,14 @@ if (document.readyState === "loading") {
                         video.pause();
                     }
 
-                    if (glidingDirection === 1) return;
+                    if (glidingDirection !== 0 || isGliding) return;
                     if (!entry.isIntersecting || ratio < 0.35) {
                         muteForScroll();
-                    } else if (ratio >= 0.45 && window.scrollY <= 48) {
+                    } else if (ratio >= 0.65 && window.scrollY <= 36) {
                         unmuteIfWanted();
                     }
                 },
-                { threshold: [0.05, 0.35, 0.45] }
+                { threshold: [0.05, 0.35, 0.65] }
             );
             videoObserver.observe(cinemaHero);
         }
