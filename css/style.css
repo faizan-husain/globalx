@@ -8492,18 +8492,46 @@ html[dir="rtl"] .row > [class*="col-"] > .glass-card:hover a.text-primary i {
     transform: translateX(-3px) scaleX(-1);
 }
 
+/* Desktop & Mobile RTL Timeline Symmetry */
+html[dir="rtl"] .timeline-container.left-node {
+    left: auto;
+    right: 0;
+}
+
+html[dir="rtl"] .timeline-container.right-node {
+    left: auto;
+    right: 50%;
+}
+
+html[dir="rtl"] .timeline-container.left-node::after {
+    left: -5px;
+    right: auto;
+}
+
+html[dir="rtl"] .timeline-container.right-node::after {
+    right: -5px;
+    left: auto;
+}
+
 @media (max-width: 768px) {
     html[dir="rtl"] .timeline::after {
         left: auto !important;
         right: 20px !important;
     }
 
-    html[dir="rtl"] .timeline-container {
+    html[dir="rtl"] .timeline-container,
+    html[dir="rtl"] .timeline-container.left-node,
+    html[dir="rtl"] .timeline-container.right-node {
+        width: 100% !important;
+        left: auto !important;
+        right: 0 !important;
         padding-left: 15px !important;
         padding-right: 50px !important;
     }
 
-    html[dir="rtl"] .timeline-container::after {
+    html[dir="rtl"] .timeline-container::after,
+    html[dir="rtl"] .timeline-container.left-node::after,
+    html[dir="rtl"] .timeline-container.right-node::after {
         left: auto !important;
         right: 15px !important;
     }
