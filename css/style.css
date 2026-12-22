@@ -8314,4 +8314,185 @@ html[data-theme="light"] .timeline-card p {
     .glass-card {
         padding: 22px !important;
     }
+}/* ==============================================================================
+   34. COMPREHENSIVE RTL LAYOUT, HEADER ALIGNMENT & SCRIPT SHAPING (AR / UR)
+   ============================================================================== */
+
+/* Logical Bootstrap Margin & Alignment Bridges for RTL */
+html[dir="rtl"] .ms-auto {
+    margin-left: 0 !important;
+    margin-inline-start: auto !important;
+}
+
+html[dir="rtl"] .me-auto {
+    margin-right: 0 !important;
+    margin-inline-end: auto !important;
+}
+
+html[dir="rtl"] .ms-1 { margin-left: 0 !important; margin-inline-start: 0.25rem !important; }
+html[dir="rtl"] .ms-2 { margin-left: 0 !important; margin-inline-start: 0.5rem !important; }
+html[dir="rtl"] .ms-3 { margin-left: 0 !important; margin-inline-start: 1rem !important; }
+html[dir="rtl"] .ms-4 { margin-left: 0 !important; margin-inline-start: 1.5rem !important; }
+
+html[dir="rtl"] .me-1 { margin-right: 0 !important; margin-inline-end: 0.25rem !important; }
+html[dir="rtl"] .me-2 { margin-right: 0 !important; margin-inline-end: 0.5rem !important; }
+html[dir="rtl"] .me-3 { margin-right: 0 !important; margin-inline-end: 1rem !important; }
+html[dir="rtl"] .me-4 { margin-right: 0 !important; margin-inline-end: 1.5rem !important; }
+
+html[dir="rtl"] .text-start {
+    text-align: right !important;
+}
+
+html[dir="rtl"] .text-end {
+    text-align: left !important;
+}
+
+@media (min-width: 576px) {
+    html[dir="rtl"] .text-sm-start { text-align: right !important; }
+    html[dir="rtl"] .text-sm-end { text-align: left !important; }
+}
+
+@media (min-width: 768px) {
+    html[dir="rtl"] .text-md-start { text-align: right !important; }
+    html[dir="rtl"] .text-md-end { text-align: left !important; }
+}
+
+@media (min-width: 992px) {
+    html[dir="rtl"] .text-lg-start { text-align: right !important; }
+    html[dir="rtl"] .text-lg-end { text-align: left !important; }
+    html[dir="rtl"] .ms-lg-auto { margin-left: 0 !important; margin-inline-start: auto !important; }
+    html[dir="rtl"] .me-lg-auto { margin-right: 0 !important; margin-inline-end: auto !important; }
+}
+
+/* Desktop & Mobile Navbar Mirroring */
+html[dir="rtl"] .navbar-brand {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    flex: 0 0 auto !important;
+}
+
+html[dir="rtl"] .navbar-dark .navbar-nav {
+    padding-right: 0;
+}
+
+html[dir="rtl"] .navbar-dark .navbar-nav .nav-link {
+    letter-spacing: 0 !important;
+    line-height: 1.45 !important;
+    white-space: nowrap;
+}
+
+html[dir="rtl"] .navbar-dark .navbar-nav .dropdown-toggle::after {
+    margin-left: 0 !important;
+    margin-inline-start: 6px !important;
+}
+
+html[dir="rtl"] .dropdown-menu {
+    text-align: right !important;
+    left: auto;
+    right: 0;
+}
+
+html[dir="rtl"] .dropdown-submenu .dropdown-menu {
+    left: auto !important;
+    right: 100% !important;
+}
+
+html[dir="rtl"] .dropdown-item-arrow svg {
+    transform: scaleX(-1);
+}
+
+html[dir="rtl"] .submenu-chevron {
+    transform: rotate(180deg);
+    display: inline-block;
+}
+
+@media (max-width: 991.98px) {
+    html[dir="rtl"] .navbar-dark .navbar-nav .nav-link {
+        white-space: normal;
+        text-align: right !important;
+    }
+
+    html[dir="rtl"] .navbar-dark .navbar-nav .dropdown-menu {
+        border-left: none !important;
+        border-right: 1px solid var(--border-hover) !important;
+        padding: 4px 12px 8px 0 !important;
+        text-align: right !important;
+    }
+
+    html[dir="rtl"] .gx-lang-menu {
+        left: 0 !important;
+        right: auto !important;
+        max-width: calc(100vw - 24px);
+    }
+}
+
+/* Preserve Cursive Ligatures in Arabic & Urdu (Zero Broken Letter-Spacing) */
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] h5,
+html[dir="rtl"] h6,
+html[dir="rtl"] .hero-title,
+html[dir="rtl"] .section-main-title,
+html[dir="rtl"] .page-banner-title,
+html[dir="rtl"] .section-subtitle,
+html[dir="rtl"] .capability-tag,
+html[dir="rtl"] .timeline-number,
+html[dir="rtl"] .btn-gradient,
+html[dir="rtl"] .btn-outline-glow,
+html[dir="rtl"] .stat-label,
+html[dir="rtl"] .tag-badge {
+    letter-spacing: 0 !important;
+}
+
+html[dir="rtl"] .hero-title,
+html[dir="rtl"] .section-main-title,
+html[dir="rtl"] .page-banner-title {
+    line-height: 1.24 !important;
+}
+
+/* Content Cards, Accordions, Timelines & Footer Alignment */
+html[dir="rtl"] .stat-item,
+html[dir="rtl"] .testimonial-card,
+html[dir="rtl"] .timeline-card,
+html[dir="rtl"] .core-values-card,
+html[dir="rtl"] .faq-accordion .accordion-button,
+html[dir="rtl"] .faq-accordion .accordion-body {
+    text-align: right !important;
+}
+
+html[dir="rtl"] .faq-accordion .accordion-button::after {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+
+html[dir="rtl"] .core-val-tag i {
+    transform: rotate(180deg);
+    display: inline-block;
+}
+
+html[dir="rtl"] .row > [class*="col-"] > .glass-card a.text-primary i {
+    transform: scaleX(-1);
+}
+
+html[dir="rtl"] .row > [class*="col-"] > .glass-card:hover a.text-primary i {
+    transform: translateX(-3px) scaleX(-1);
+}
+
+@media (max-width: 768px) {
+    html[dir="rtl"] .timeline::after {
+        left: auto !important;
+        right: 20px !important;
+    }
+
+    html[dir="rtl"] .timeline-container {
+        padding-left: 15px !important;
+        padding-right: 50px !important;
+    }
+
+    html[dir="rtl"] .timeline-container::after {
+        left: auto !important;
+        right: 15px !important;
+    }
 }

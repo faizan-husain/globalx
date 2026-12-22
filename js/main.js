@@ -129,53 +129,56 @@
         });
     }
 
-    // 8. Testimonials carousel (Owl Carousel)
-    if ($(".testimonial-carousel").length > 0 && $.fn.owlCarousel) {
-        $(".testimonial-carousel").owlCarousel({
-            autoplay: true,
-            smartSpeed: 1000,
-            dots: true,
-            loop: true,
-            center: true,
-            margin: 20,
-            responsive: {
-                0: {
-                    items: 1
-                },
-                768: {
-                    items: 2
-                },
-                992: {
-                    items: 3
-                }
-            }
-        });
-    }
+    // 8 & 9. Testimonials + Vendor carousels (LTR & RTL aware + dynamically re-synced on language switch)
+    function initCarousels() {
+        const isRtl = document.documentElement.getAttribute("dir") === "rtl";
 
-    // 9. Vendor/Client carousel
-    if ($('.vendor-carousel').length > 0 && $.fn.owlCarousel) {
-        $('.vendor-carousel').owlCarousel({
-            loop: true,
-            margin: 45,
-            dots: false,
-            autoplay: true,
-            smartSpeed: 800,
-            responsive: {
-                0: {
-                    items: 2
-                },
-                576: {
-                    items: 3
-                },
-                768: {
-                    items: 5
-                },
-                992: {
-                    items: 6
-                }
+        if ($(".testimonial-carousel").length > 0 && $.fn.owlCarousel) {
+            const $t = $(".testimonial-carousel");
+            if ($t.hasClass("owl-loaded")) {
+                $t.trigger("destroy.owl.carousel");
+                $t.removeClass("owl-loaded owl-rtl");
             }
-        });
+            $t.owlCarousel({
+                rtl: isRtl,
+                autoplay: true,
+                smartSpeed: 1000,
+                dots: true,
+                loop: true,
+                center: true,
+                margin: 20,
+                responsive: {
+                    0: { items: 1 },
+                    768: { items: 2 },
+                    992: { items: 3 }
+                }
+            });
+        }
+
+        if ($('.vendor-carousel').length > 0 && $.fn.owlCarousel) {
+            const $v = $('.vendor-carousel');
+            if ($v.hasClass("owl-loaded")) {
+                $v.trigger("destroy.owl.carousel");
+                $v.removeClass("owl-loaded owl-rtl");
+            }
+            $v.owlCarousel({
+                rtl: isRtl,
+                loop: true,
+                margin: 45,
+                dots: false,
+                autoplay: true,
+                smartSpeed: 800,
+                responsive: {
+                    0: { items: 2 },
+                    576: { items: 3 },
+                    768: { items: 5 },
+                    992: { items: 6 }
+                }
+            });
+        }
     }
+    initCarousels();
+    window.addEventListener("globalx:langchange", initCarousels);
 
     // 10. Form validation & Interactive Submit Banners
     $('form').on('submit', function (e) {
