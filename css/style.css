@@ -7495,17 +7495,46 @@ html[data-theme="light"] .hero-wrapper.gx-cinema-hero {
     overflow: hidden;
 }
 
-.gx-cinema-hero .gx-hero-video {
+.gx-hero-poster-fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.gx-hero-poster-fallback img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center center;
-    transform: translateZ(0);
+    display: block;
+}
+
+.gx-cinema-hero .gx-hero-video {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center center;
     border: none;
     outline: none;
     display: block;
     opacity: 1 !important;
     filter: none !important;
+}
+
+.hero-wrapper.gx-cinema-hero.gx-video-poster-fallback .gx-hero-video {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+.hero-wrapper.gx-cinema-hero.gx-video-poster-fallback .gx-hero-poster-fallback {
+    z-index: 2;
 }
 
 .gx-cinema-hero .gx-hero-video-scrim {
@@ -7760,6 +7789,25 @@ html[data-theme="light"] .hero-wrapper.gx-hero-overview {
 }
 
 @media (max-width: 991.98px) {
+    .navbar,
+    .navbar.sticky-top,
+    .navbar.scrolled,
+    .navbar-collapse,
+    .dropdown-menu,
+    .gx-cookie-banner {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    html[data-theme="dark"] .navbar,
+    html:not([data-theme]) .navbar {
+        background: rgba(10, 12, 16, 0.96) !important;
+    }
+
+    html[data-theme="light"] .navbar {
+        background: rgba(255, 255, 255, 0.97) !important;
+    }
+
     .hero-wrapper.gx-cinema-hero {
         margin-top: 58px !important;
         padding: 0 !important;
@@ -7816,12 +7864,13 @@ html[data-theme="light"] .hero-wrapper.gx-hero-overview {
     .gx-scroll-cue-wheel {
         width: 1.8px;
         height: 3.5px;
-        animation-name: gxScrollWheelBounceMobile;
+        animation: none !important;
     }
 
     .gx-scroll-cue-chevron {
         width: 10px;
         height: 10px;
+        animation: none !important;
     }
 }
 

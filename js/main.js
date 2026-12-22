@@ -1494,99 +1494,99 @@ if (document.readyState === "loading") {
 
 /**
  * GlobalX Hero Ambient Video & Below-Video Overview Controller
- * Uses native muted autoplay for instant 60fps mobile & desktop playback with zero
- * audio-flip race, keeps touch scrolling 100% passive, supports click pause/play,
- * syncs mute/unmute across scroll when enabled, and reveals cookie banner after scroll.
+ * Single-mount silent H.264/VP9 playback governed by IntersectionObserver and Page Visibility,
+ * with automatic poster fallback on Save-Data / 2G-3G / reduced-motion / low-memory/CPU devices
+ * or >2s playback stalls, plus smooth desktop scroll gliding and deferred cookie banner reveal.
  */
 (function () {
     "use strict";
 
     function initHeroVideo() {
         const video = document.getElementById("gxHeroVideo");
-        if (!video) return;
+        if (!video || video.dataset.gxMounted === "1") return;
+        video.dataset.gxMounted = "1";
 
         const cinemaHero = video.closest(".hero-wrapper");
         const overviewSection = document.getElementById("gxHeroOverview");
-        const muteBtn = document.getElementById("gxHeroMuteBtn");
         const scrollCue = document.getElementById("gxHeroScrollCue");
         const prefersReduced =
             typeof window.matchMedia === "function" &&
             window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        // Always boot muted for instant mobile + desktop hardware autoplay with zero audio flip
         video.defaultMuted = true;
         video.muted = true;
 
         let userPaused = prefersReduced;
-        let wantsAudio = false;
-        let autoMutedByScroll = false;
-        let isInViewport = true;
+        let isInViewport = false;
+        let posterFallbackActive = false;
+        let stallTimer = null;
         let isGliding = false;
         let glidingDirection = 0; // 1 = to overview, -1 = to cinema, 0 = idle
         let glideCooldownUntil = 0;
         let glideRafId = 0;
 
-        function syncHeroTopOffset() {
-            if (!cinemaHero) return;
-            const nav = document.querySelector(".navbar");
-            if (!nav) return;
-            const h = Math.floor(nav.getBoundingClientRect().height);
-            if (h > 40) {
-                cinemaHero.style.setProperty("margin-top", h + "px", "important");
+        function shouldUsePosterOnly() {
+            if (prefersReduced) return true;
+            try {
+                const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+                if (conn) {
+                    if (conn.saveData === true) return true;
+                    const eff = String(conn.effectiveType || "").toLowerCase();
+                    if (eff === "2g" || eff === "slow-2g" || eff === "3g") return true;
+                }
+                if (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2) return true;
+                if (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 2) return true;
+            } catch (e) {}
+            return false;
+        }
+
+        function clearStallTimer() {
+            if (stallTimer) {
+                clearTimeout(stallTimer);
+                stallTimer = null;
             }
         }
 
-        function syncMuteUI() {
-            if (!muteBtn) return;
-            const isMuted = Boolean(video.muted);
-            const icoMuted = muteBtn.querySelector(".gx-ico-muted");
-            const icoUnmuted = muteBtn.querySelector(".gx-ico-unmuted");
-            muteBtn.classList.toggle("is-unmuted", !isMuted);
-            if (icoMuted) {
-                if (isMuted) icoMuted.removeAttribute("hidden");
-                else icoMuted.setAttribute("hidden", "");
+        function activatePosterFallback(reason) {
+            if (posterFallbackActive) return;
+            posterFallbackActive = true;
+            clearStallTimer();
+            userPaused = true;
+            try {
+                video.pause();
+                video.removeAttribute("autoplay");
+                if (reason === "env-fallback") {
+                    const sources = video.querySelectorAll ? video.querySelectorAll("source") : [];
+                    sources.forEach(function (srcEl) {
+                        srcEl.removeAttribute("src");
+                    });
+                    video.removeAttribute("src");
+                    if (typeof video.load === "function") video.load();
+                }
+            } catch (e) {}
+            if (cinemaHero) {
+                cinemaHero.classList.add("gx-video-poster-fallback");
+                cinemaHero.dataset.heroMediaMode = "poster:" + (reason || "fallback");
             }
-            if (icoUnmuted) {
-                if (isMuted) icoUnmuted.setAttribute("hidden", "");
-                else icoUnmuted.removeAttribute("hidden");
-            }
-            muteBtn.setAttribute("aria-pressed", isMuted ? "false" : "true");
-            muteBtn.setAttribute("aria-label", isMuted ? "Unmute background video" : "Mute background video");
-            muteBtn.setAttribute("title", isMuted ? "Sound Off (Click to Unmute)" : "Sound On (Click to Mute)");
+        }
+
+        function scheduleStallFallback() {
+            if (posterFallbackActive || userPaused || !isInViewport || document.hidden || stallTimer) return;
+            stallTimer = setTimeout(function () {
+                stallTimer = null;
+                if (posterFallbackActive || userPaused || !isInViewport || document.hidden) return;
+                if (video.readyState < 3 || video.paused) {
+                    activatePosterFallback("stalled");
+                }
+            }, 2200);
         }
 
         function tryPlay() {
-            if (userPaused || !isInViewport || document.hidden) return;
+            if (posterFallbackActive || userPaused || !isInViewport || document.hidden) return;
             const p = video.play();
             if (p && typeof p.catch === "function") {
                 p.catch(function () {});
             }
-        }
-
-        function muteForScroll() {
-            if (!video.muted) {
-                autoMutedByScroll = true;
-                video.muted = true;
-                syncMuteUI();
-            }
-        }
-
-        function unmuteIfWanted() {
-            if (!wantsAudio || !autoMutedByScroll || userPaused || document.hidden || isGliding) return;
-            autoMutedByScroll = false;
-            video.muted = false;
-            if (video.paused && isInViewport) {
-                const p = video.play();
-                if (p && typeof p.catch === "function") {
-                    p.catch(function () {
-                        video.muted = true;
-                        wantsAudio = false;
-                        autoMutedByScroll = false;
-                        syncMuteUI();
-                    });
-                }
-            }
-            syncMuteUI();
         }
 
         function getOverviewTargetY() {
@@ -1660,7 +1660,6 @@ if (document.readyState === "loading") {
 
         function goToOverview() {
             if (!overviewSection) return;
-            muteForScroll();
             overviewSection.classList.add("gx-overview-visible");
             try {
                 window.dispatchEvent(new CustomEvent("gx:hero-engaged"));
@@ -1672,7 +1671,6 @@ if (document.readyState === "loading") {
             glideToY(0, -1, function () {
                 isInViewport = true;
                 tryPlay();
-                unmuteIfWanted();
             });
         }
 
@@ -1711,37 +1709,52 @@ if (document.readyState === "loading") {
             return false;
         }
 
-        syncHeroTopOffset();
-        window.addEventListener("resize", syncHeroTopOffset, { passive: true });
+        if (shouldUsePosterOnly()) {
+            activatePosterFallback("env-fallback");
+        } else {
+            video.addEventListener("waiting", scheduleStallFallback);
+            video.addEventListener("stalled", scheduleStallFallback);
+            video.addEventListener("playing", clearStallTimer);
+            video.addEventListener("canplaythrough", clearStallTimer);
+            video.addEventListener("timeupdate", clearStallTimer);
 
-        if (prefersReduced) {
-            video.removeAttribute("autoplay");
-            video.pause();
-        } else if (video.paused) {
-            tryPlay();
+            if ("IntersectionObserver" in window && cinemaHero) {
+                const videoObserver = new IntersectionObserver(
+                    function (entries) {
+                        const entry = entries[0];
+                        if (!entry) return;
+                        const ratio = typeof entry.intersectionRatio === "number" ? entry.intersectionRatio : (entry.isIntersecting ? 1 : 0);
+                        isInViewport = entry.isIntersecting && ratio >= 0.05;
+
+                        if (isInViewport && !userPaused) {
+                            tryPlay();
+                        } else if (!isInViewport) {
+                            clearStallTimer();
+                            if (!video.paused) video.pause();
+                        }
+                    },
+                    { threshold: 0.05 }
+                );
+                videoObserver.observe(cinemaHero);
+            } else {
+                isInViewport = true;
+                tryPlay();
+            }
+
+            document.addEventListener("visibilitychange", function () {
+                if (document.hidden) {
+                    clearStallTimer();
+                    if (!video.paused) video.pause();
+                } else if (!userPaused && isInViewport) {
+                    tryPlay();
+                }
+            });
         }
-
-        syncMuteUI();
-        video.addEventListener("volumechange", syncMuteUI);
-
-        video.addEventListener("loadeddata", function () {
-            if (!userPaused && isInViewport && !document.hidden && video.paused) {
-                tryPlay();
-            }
-        });
-
-        video.addEventListener("canplay", function () {
-            if (!userPaused && isInViewport && !document.hidden && video.paused) {
-                tryPlay();
-            }
-        });
 
         if (cinemaHero) {
             cinemaHero.addEventListener("click", function (e) {
+                if (posterFallbackActive) return;
                 const target = e && e.target;
-                if (muteBtn && target && typeof muteBtn.contains === "function" && muteBtn.contains(target)) {
-                    return;
-                }
                 if (scrollCue && target && typeof scrollCue.contains === "function" && scrollCue.contains(target)) {
                     return;
                 }
@@ -1750,6 +1763,7 @@ if (document.readyState === "loading") {
                     tryPlay();
                 } else {
                     userPaused = true;
+                    clearStallTimer();
                     video.pause();
                 }
             });
@@ -1760,7 +1774,6 @@ if (document.readyState === "loading") {
         }
 
         if (overviewSection) {
-            // Desktop mouse wheel gliding (never hijack mobile touchmove so mobile stays 60fps native)
             window.addEventListener(
                 "wheel",
                 function (e) {
@@ -1784,65 +1797,6 @@ if (document.readyState === "loading") {
                 }
             });
 
-            window.addEventListener(
-                "scroll",
-                function () {
-                    if (glidingDirection !== 0 || isGliding) return;
-                    const targetY = getOverviewTargetY();
-                    if (targetY <= 0) return;
-                    if (window.scrollY >= Math.max(60, Math.round(targetY * 0.45))) {
-                        muteForScroll();
-                    } else if (window.scrollY <= 36) {
-                        isInViewport = true;
-                        tryPlay();
-                        unmuteIfWanted();
-                    }
-                },
-                { passive: true }
-            );
-        }
-
-        if (muteBtn) {
-            muteBtn.addEventListener("click", function () {
-                const nextMuted = !video.muted;
-                video.muted = nextMuted;
-                wantsAudio = !nextMuted;
-                autoMutedByScroll = false;
-                if (!nextMuted && video.paused) {
-                    userPaused = false;
-                    tryPlay();
-                }
-                syncMuteUI();
-            });
-        }
-
-        if ("IntersectionObserver" in window && cinemaHero) {
-            const videoObserver = new IntersectionObserver(
-                function (entries) {
-                    const entry = entries[0];
-                    if (!entry) return;
-                    const ratio = typeof entry.intersectionRatio === "number" ? entry.intersectionRatio : (entry.isIntersecting ? 1 : 0);
-                    isInViewport = entry.isIntersecting && ratio >= 0.05;
-
-                    if (isInViewport && !userPaused) {
-                        tryPlay();
-                    } else if (!isInViewport && !video.paused) {
-                        video.pause();
-                    }
-
-                    if (glidingDirection !== 0 || isGliding) return;
-                    if (!entry.isIntersecting || ratio < 0.35) {
-                        muteForScroll();
-                    } else if (ratio >= 0.65 && window.scrollY <= 36) {
-                        unmuteIfWanted();
-                    }
-                },
-                { threshold: [0.05, 0.35, 0.65] }
-            );
-            videoObserver.observe(cinemaHero);
-        }
-
-        if (overviewSection) {
             if (prefersReduced || !("IntersectionObserver" in window)) {
                 overviewSection.classList.add("gx-overview-visible");
             } else {
@@ -1859,14 +1813,6 @@ if (document.readyState === "loading") {
                 overviewObserver.observe(overviewSection);
             }
         }
-
-        document.addEventListener("visibilitychange", function () {
-            if (document.hidden && !video.paused) {
-                video.pause();
-            } else if (!document.hidden && !userPaused && isInViewport) {
-                tryPlay();
-            }
-        });
     }
 
     if (document.readyState === "loading") {
