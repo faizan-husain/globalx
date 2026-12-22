@@ -7537,6 +7537,10 @@ html[data-theme="light"] .hero-wrapper.gx-cinema-hero {
     z-index: 2;
 }
 
+.hero-wrapper.gx-cinema-hero.gx-video-poster-fallback .gx-hero-media-controls {
+    display: none !important;
+}
+
 .gx-cinema-hero .gx-hero-video-scrim {
     display: none !important;
 }
